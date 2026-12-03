@@ -13,6 +13,95 @@ Use `./excli-interface` to interact with a connected ExtraHop environment when i
 2. Run `./excli-interface TOOL -help` before using a tool for the first time in a session. Tool help wins over this skill if they conflict.
 3. Invoke tools as `./excli-interface TOOL -json '{...}'`.
 4. ExtraHop API timestamps are epoch milliseconds; negative values are relative offsets.
+5. Before the first evidence call of a session, read `references/core/connect.md` and orient: what you are connected to (single sensor or console), the firmware, which tools this build lists, and whether each sensor's metrics and records are current.
+
+`./excli-interface` is the only route to ExtraHop. There is no MCP server and no REST access from this workspace, and writes go through `./propose-action`. Upstream ExtraHop guidance written for an MCP tool applies to the excli tool of the same name; anything it does over REST (`GET /…`, `POST /api/v1/…`) cannot be done here — say so and re-scope (`references/core/connect.md`, section 3).
+
+## Rules that hold everywhere
+
+These are not workflow-specific. They apply to every ExtraHop operation in every skill. How far to escalate through metrics, records and packets in a detection investigation — and the framing, ledger and verdict files that go with it — is the `evidence-ladder` skill; it is not restated here.
+
+**Never fabricate.** Report only what the interface returned. Never invent a device, IP, hostname, metric value, percentage, baseline, timestamp, record field, or console URL. When evidence is missing, say the result is inconclusive and say why — a plausible-looking number is worse than no answer, because it cannot be distinguished from a real one.
+
+**Say when the data is partial.** If a response is truncated, sampled, or paginated and you did not exhaust it, state that plainly ("based on the first 500 of the records returned; `has_more` was still true") and scope every claim to what you actually saw. Paginate when the response signals more is available and the task needs completeness. The CLI's silent 10-row default is the commonest way to get this wrong (*Response shapes and limits*, below).
+
+**An empty result is the answer unless there is reason to expect data.** Report it with the query and window that produced it. Look further only when something says the data should be there — the user expects it, or other evidence contradicts the zero. Then these are the usual causes:
+
+- **Retention.** Packets age out first. Record and metric retention are configured independently: metrics usually outlast records, but not always, and each metric grain has its own lifetime. Try the other layer and a coarser grain (over a window that contains a bucket label). Probe retention rather than assuming it (`references/interfaces/known-defects.md`, *Retention*).
+- **A degraded query path.** A record search can return a zero that looks complete while the recordstore is degraded, and nothing in the `search_records` envelope says so. A broad unfiltered control on the same record type in the same moment settles it: believe the zero only if the control comes back non-zero (`references/core/querying.md`, *Records*).
+- **The window and the filter.** An unrecognized filter key is silently ignored rather than rejected, so a query can be far broader — or narrower — than it reads (`references/interfaces/operations.md`, *Getting the request shape right*).
+- **The time unit.** A metric window in epoch seconds rather than milliseconds is answered, not rejected: `{"sensors": []}` or a zero for a window full of data. A ten-digit `from` echoed in the response is the tell.
+- **A layer mismatch.** An IP-level filter cannot match traffic that has no IP layer, even though L2 metrics still count it. A packet search filtered by IP returns nothing for ARP or broadcast traffic that is sitting in the packetstore.
+- **An object-type mismatch.** Two records for one address may be an L2 device and an L3 device, which measure different things. That is not a disagreement to explain, it is a comparison that should not have been made (`references/architecture/device-discovery.md`).
+- **The bounds of your own query.** Absence from a sampled, limited or paginated result is not absence from the system. Confirm with a targeted query before calling anything exclusive.
+- **A direction-pinned filter.** A filter naming a sender and a receiver (or a client and a server) can only see traffic that flowed that way, so a zero from it is not evidence the two never communicated. Re-test with `.ipaddr` on both endpoints, or run the pair both ways, before any claim that a host never reached another.
+- **Whether the sensor's metrics are current.** A relative metric window is resolved against the sensor's latest metric data, so when its metrics have stopped it returns old buckets that look recent, and an absolute window for the last few minutes returns zero. Compare the echoed `until` with the current time. Records and detection logs resolve relative windows against the current time, and a sensor's records can stay current while its metrics have stopped, so check each layer separately (`references/core/connect.md`, section 4).
+- **Whether the data was ever collected.** A metric enabled recently has no history and returns zeros indistinguishable from silence; a flow record is not written until its connection closes or its publish interval elapses. Cross-check an established metric on the same object over the same window to tell "not collected" from "nothing happened."
+- **Suppression.** `search_detections` does not return what a tuning rule hides (*Suppressed detections*, below).
+
+Broaden once or twice, then report what you tried — and say which of these you ruled out. For metric queries specifically, *Empty Metric Responses* below is the checklist.
+
+**Pivot sequentially — once you have an entry point.** Let each result determine the next call: a detection's participants decide which devices to resolve, which decide which records to pull. Inside a chase, a speculative fan-out costs far more than it returns.
+
+**Where the request supplies no entry point, earn one with a census.** A symptom and a window — "something was slow between 14:20 and 15:00" — make *finding* the entry point the work. Spend a call or two establishing what is anomalous before committing to a theory: counts by protocol verb, by client, **by server**, and by record type, over the incident window and a matched baseline, then diff them. The server axis is not optional — one record type routinely covers several services, so `~db` holds every database in the namespace at once and a type-level census cannot see that there is more than one. Keyed `_detail` metric categories answer most of that without touching records (`references/keyed-metrics.md`); this CLI has no server-side record aggregation (`references/querying/eql.md`), which makes the metric route the cheaper one. A census is not fan-out — it is what makes the pivot chain that follows trustworthy, and it is the only step that can surface something your hypothesis would never have asked about.
+
+**Propose state changes; never make them silently.** Closing a detection, recording a disposition, opening or changing an investigation, creating a tuning rule, and assigning or clearing tags all change what the next analyst sees. On this app every one of them — **including an `ai_disposition` recorded on its own** — is refused on `./excli-interface` and goes through `./propose-action` for a person to approve. Base the proposal on your own analysis, read the current value first so you never overwrite a person's verdict, and make the `label` state the action and its parameters. If the user has limited what may be written — to one system, to certain object types, or to nothing — do not propose outside that limit. A proposal made unattended waits in the approvals queue; report it as pending, never as done. Only a **verified** status confirms a change. Do not ask the user to approve on your behalf or to loosen the gate.
+
+**A finding is a hypothesis until the evidence agrees.** A frightening detection title and a clean verdict are both claims. Confirm against the transactions. The same identifier appearing across independent layers — an offender IP that is also the victim's top metric peer — is worth more than either observation alone.
+
+**Before you commit to a verdict, name what it does not explain.** List the observations already sitting in your own tool output that the conclusion does not account for — a client that appears once, a verb you have not seen this object use, a service that went quiet, a count that moved the wrong way — and every line of inquiry you abandoned because a call failed. Chase them, or carry them into the output as explicitly unexplained: a question the tooling refused reads exactly like a question that was answered, and only you know the difference. A coherent story is not a complete one, and the tidier the story the more this matters: an anomaly you saw and left unmentioned is worse than one you never had the data for.
+
+**What these references describe is the platform, not your deployment.** They say how the product behaves; any example value in them is illustrative.
+- Never quote an example from a skill as a figure from the system you are connected to.
+- Before stating a count, size, duration or behaviour about that system, query it there, and give the date and firmware with what you found.
+
+**Notes kept for one deployment record that deployment; the skills record the platform.** When you write durable notes about a deployment (investigation memory, a handoff):
+- Keep what is true there and nowhere else: its appliance ids and roles, values you measured there with the date and firmware, its quirks, and the queries that answered.
+- Point at the skill file for how the platform behaves rather than restating it. A restated explanation goes stale as the skill moves on.
+- Write "seen here" only for what you observed on that deployment, and give the date and firmware.
+
+**Match operations by meaning, not by name.** Upstream ExtraHop material names the same logical operation as an MCP tool, a CLI subcommand or a REST path. On this app only the CLI name runs, and `./excli-interface TOOL -help` is the source of truth over anything written in a skill (`references/interfaces/operations.md`).
+
+## The spine
+
+Every ExtraHop workflow — triage, health check, discovery, topology — is a specialization of one loop. The `evidence-ladder` skill sets how far a detection investigation climbs it; this is the order of the moves.
+
+1. **Orient.** Confirm what you are connected to — a single sensor or a console federating many — the platform, the firmware, which tools this excli build lists, the actual retention, and whether each sensor's metrics and records are current — separately, since one can stop while the other continues (`references/core/connect.md`).
+2. **Find the entry point.** A detection, a symptom, or a hypothesis. Where the request supplies none, the census above *is* this step — the first plausible cause adopted here is otherwise the only one that ever gets tested.
+3. **Establish the entities.** Resolve every participant to a device: role, criticality, IPs, identifiers (*Pivot IDs*, below). Ask what it is and whether it matters. ⚠️ **A device search that hands back names you did not ask for has not filtered.** `search_devices` ignores an unrecognised key and returns its default page; name a host with `"filter": {"field": "name", "operator": "=", "operand": "<name>"}` before you conclude it does not exist or settle for a near-match. The same goes for a device's detections: `search_detections` has **no participant filter**, and a `participants` key inside `filter` is dropped without error — query `search_detectionlogs` on `offenderAddr` / `victimAddr` with a window set instead (`references/interfaces/operations.md`).
+4. **Widen with metrics.** Is this normal? Compare against a baseline long enough to tell. ⚠️ **A metric bucket's `time` is the end of the bucket** — the hour stamped 14:00 holds 13:00–14:00 — so an event belongs to the first bucket labelled *after* it, and a window containing no label returns nothing (`references/core/querying.md`).
+5. **Narrow with records.** Over the window you localized, read the actual transactions. This is usually where "suspicious" resolves into malicious or benign. A 429 on a record search means wait and retry, never "no records"; rate limits, paging and the RevealX 360 limits are in `references/core/querying.md`, *Records*.
+6. **Confirm with packets** — only for a specific flow in a specific few seconds (`references/querying/packets.md`).
+7. **Correlate and conclude.** Line the evidence up across layers. Commit to a verdict, or state plainly what would settle it.
+8. **Record the outcome.** Leave a trail the next analyst can pick up: the verdict and the evidence files behind it, and any state change proposed through `./propose-action`.
+
+`references/playbooks.md` walks this loop through two worked cases, showing *why* each layer is chosen at each step. Read the one that matches when the order of steps for an end-to-end investigation is unclear — Playbook A is a performance incident, Playbook B a security hunt. Skip it for a one-off lookup, a single query or an admin task.
+
+## Reference files — load by condition
+
+Load what the work actually needs, not all of it. Paths are relative to this skill's folder.
+
+| File | Contents | Load when |
+|---|---|---|
+| `references/core/connect.md` | The single brokered interface, the pinned excli build and how upstream builds differ, what is out of reach without REST, orientation and the data-currency check, 360 vs Enterprise, failures that look like success | **Before the first evidence call**, every session |
+| `references/core/data-model.md` | Metrics, records, packets, devices, detections, investigations; the identity triplet; one device seen by several sensors; feed design | Before deciding what data to pull, and before comparing anything across sensors |
+| `references/core/querying.md` | Time windows, metric query grammar and bucketing, record filters, direction, principals | Before writing a metric or record query |
+| `references/querying/eql.md` | The two EQL surfaces this CLI has (detection logs, network users), the window, query form, aggregation and operator traps | Before writing an EQL query — including any `search_detectionlogs` call |
+| `references/querying/packets.md` | Packet-search windows, layer-matched filters, why `limit_bytes` is not a cap, existence vs retrieval | Before the first `download_pcap` of a session |
+| `references/interfaces/operations.md` | Per-operation behaviour and the request-shape traps that return HTTP 200 with the wrong answer; write behaviour | Before calling an operation for the first time in a session — read **that operation's row**, not the whole file — and when a response is shaped differently than expected |
+| `references/interfaces/known-defects.md` | Stripped detection participants, EQL windows, the always-null `activity`, `ai_disposition`, retention and the packet floor, degraded record zeros | When a result looks wrong; before quoting a count from an EQL surface; before proposing a disposition; before probing retention |
+| `references/interfaces/deployment.md` | Console vs sensor results, OID decomposition, special-purpose sensors, capture-level metrics on a console | When a query spans sensors, or a component looks absent |
+| `references/architecture/device-discovery.md` | L2 / L3 / Remote discovery modes, the L2-parent ↔ L3-child link via `parent_id`, analysis levels | **Before comparing device records** across sensors, when a device's metrics look absent, or when one host resolves to more than one device object |
+| `references/architecture/records.md` | Record classes, and how `~flow` records actually behave — periodic emission, cumulative totals, one record per direction | Before reading flow-record counts, timings or totals |
+| `references/architecture/packets-and-packetstore.md` | Feed design, packetstore coverage, the empirical availability probe, what an empty or failed packet result can mean, and **why a retrieved pcap can hold every frame more than once** | **Before asserting anything about whether packets are available** — including that they are *not* — before concluding anything from an empty or failed `download_pcap`, and **before counting anything out of a pcap you did retrieve** |
+| `references/architecture/metrics.md` | What metrics are, what an L2 vs L3 object anchors to, and **the packet cross-check that separates a transfer from a retransmission** | Before comparing metrics across object types or sensors — and **before quoting any volume, transfer or exfiltration figure** |
+| `references/architecture/custom-devices.md` | Aggregate device objects: recognising one whatever its `device_class`, what its metrics do and do not mean, seeing inside it | When a device object looks like it stands for **many hosts rather than one** — `device_class: 'custom'`, but equally a gateway or node role, a null `ipaddr4`/`macaddr`, or implausibly many peers for a single host — or when a figure might include one |
+| `references/architecture/detections.md` | Which mechanism raises which detection, what each one depends on, and what cloud connectivity supplies | **When detections you expected are missing** — an absent detection class can be an absent mechanism |
+| `references/protocols/snmp.md` | What the native SNMP parser sees and misses (no SNMPv3), how its counts and records are oriented, and when `~snmp_*` records exist at all | **Before saying anything about SNMP traffic** — versions, managers and agents, counts or errors — or writing an SNMP trigger |
+| `references/keyed-metrics.md` | How to read keyed / `_detail` metric values — `vtype`, `key_type`, sampleset means, repeated peers, percentiles from datasets | Before flattening any `_detail`, `topn` or custom-device metric, chart or not |
+| `references/playbooks.md` | Two worked end-to-end investigations (performance, security) | When the order of steps for an end-to-end investigation is unclear |
+
+The conceptual background behind the `references/architecture/` files — components, deployment tracks, modules — is the `extrahop-architecture` skill. These files are the part of it that changes how a query result must be read.
 
 ## Evidence Choice
 

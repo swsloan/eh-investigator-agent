@@ -6,7 +6,7 @@ Use this file for device identity, metric buckets, locality, fingerprinting, and
 
 After a device is discovered, ExtraHop collects metrics according to the analysis level configured for that device.
 
-Default discovery is L2. L3 discovery can be configured globally per sensor or for specific CIDR ranges.
+Default discovery is L2. L3 discovery is a sensor-wide setting, not a per-range one; Remote L3 discovery (below) is the separate mode scoped to configured IP/CIDR ranges. Because the mode is per sensor, two sensors in one deployment can produce structurally different inventories — how that changes a cross-sensor comparison is in the `extrahop-excli` skill (`../../extrahop-excli/references/architecture/device-discovery.md`).
 
 ## L2 discovery
 

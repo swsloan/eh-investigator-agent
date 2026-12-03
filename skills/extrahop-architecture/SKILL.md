@@ -39,6 +39,8 @@ Load only the file needed for the task:
 - `domains/cloud-services.md` - what connected deployments exchange with ExtraHop Cloud Services and what air-gapped deployments lose.
 - `domains/modules-and-entitlements.md` - durable NDR, NPM, Packet Forensics, IDS, RBAC, and integration boundaries.
 
+These domains are conceptual. When a question is about how one of these concepts changes the reading of a live query result — flow-record totals, L2 vs L3 device comparisons, packet availability, aggregate devices, missing detections — use the `extrahop-excli` skill's architecture references (`../extrahop-excli/references/architecture/`) instead; they carry the operational traps and are kept in step with the CLI.
+
 ---
 
 ## Operating Model
