@@ -154,7 +154,7 @@ mkdir -p evidence/packets
 ./excli-interface download_pcap -json '{...}' > evidence/packets/<name>.json
 ```
 
-When pivoting from records, use `_source.first` and `_source.last` with a small cushion for the packet window. If packet analysis matters, use `tshark` when it is available.
+When pivoting from records, take the packet window from the **transaction** record's own time (`_source.timestamp`, or its own `_source.first` / `_source.last`) with a small cushion — never from a `~flow` record's first/last, which spans the whole connection or publish interval (`references/architecture/packets-and-packetstore.md`). If packet analysis matters, use `tshark` when it is available.
 
 ## Query Pattern
 
