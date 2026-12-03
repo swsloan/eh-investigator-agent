@@ -40,7 +40,7 @@ Capture scope is a screening layer, not a substitute for device evidence: it
 lacks device processing latency, detailed error classes, and peer-specific TCP
 transport. Move to device or group scope before attributing a capture-level
 signal to a host or dependency. Scope rules and the bucket-time convention
-(a bucket's `time` is the end of the bucket for totals) are in
+(a bucket's `time` is the end of the bucket, for timeseries and totals alike) are in
 `../../extrahop-excli/references/core/querying.md`.
 
 ## Procedures
@@ -235,9 +235,10 @@ Use time-series buckets when the shape affects severity:
 - intermittent: 20-50%; report the aggregate severity and the pattern;
 - step change: name the transition time and assess the post-change state.
 
-A metric bucket's `time` labels the end of its window for totals; check the
-convention for `timeseries` in the tool help before placing an event in a
-bucket.
+A metric bucket's `time` labels the **end** of its window, for timeseries and
+totals alike: an event belongs to the first bucket labelled after it. If the
+tool help says a timeseries bucket's `time` is its start, the help text is wrong
+(`../../extrahop-excli/references/core/querying.md`, *Metrics*).
 
 ## Downstream Correlation and Playbooks
 
