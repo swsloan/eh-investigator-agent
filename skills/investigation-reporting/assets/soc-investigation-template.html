@@ -547,7 +547,7 @@ td.mono,td .mono{word-break:break-word}
   <p><b>Detection false positive.</b> The underlying records were pulled and manually verified (E2): the requests are real and uniform. Ruled out.</p>
 </section>
 
-<!-- 9. EVIDENCE SUMMARY -->
+<!-- 10. EVIDENCE SUMMARY -->
 <section>
   <div class="sec-head"><span class="sec-num">7</span><h2>Evidence Summary</h2></div>
   <p class="sec-sub">Every item reproducible from the workspace evidence files. Queries are exact excli-interface invocations.</p>
@@ -556,16 +556,28 @@ td.mono,td .mono{word-break:break-word}
     <tr id="E1"><td><span class="eid">E1</span></td><td>RevealX detections</td><td class="mono">./excli-interface get_detection -json '{"id":7421146}'</td><td class="mono">21:33:02</td><td>Kerberoasting detection, riskScore 82 · <code>evidence/detections/detection-7421146.json</code></td></tr>
     <tr id="E2"><td><span class="eid">E2</span></td><td>Kerberos records</td><td class="mono">./excli-interface search_records -json '{"types":["~kerberos_request"],"filter":{...client 10.20.31.144, etype 23...},"from":-28800000}'</td><td class="mono">21:35:18</td><td>23 TGS-REQs / 19 SPNs / 41s · <code>evidence/records/kerberos-tgs-burst.json</code></td></tr>
     <tr id="E3"><td><span class="eid">E3</span></td><td>SMB records</td><td class="mono">./excli-interface search_records -json '{"types":["~cifs"],"filter":{...client 10.20.31.144, server 10.20.1.10...}}'</td><td class="mono">21:37:46</td><td>2 sessions, SYSVOL read-only, 214 KB · <code>evidence/records/smb-dc01-sessions.json</code></td></tr>
-    <tr id="E4"><td><span class="eid">E4</span></td><td>LDAP records</td><td class="mono">./excli-interface search_records -json '{"types":["~ldap"],"filter":{...servicePrincipalName...}}'</td><td class="mono">21:38:59</td><td>SPN wildcard queries 18:21:33Z, first in 30d · <code>evidence/records/ldap-spn-enum.json</code></td></tr>
+    <tr id="E4"><td><span class="eid">E4</span></td><td>LDAP records</td><td class="mono">./excli-interface search_records -json '{"types":["~ldap_request"],"filter":{...servicePrincipalName...}}'</td><td class="mono">21:38:59</td><td>SPN wildcard queries 18:21:33Z, first in 30d · <code>evidence/records/ldap-spn-enum.json</code></td></tr>
     <tr id="E5"><td><span class="eid">E5</span></td><td>Kerberos records</td><td class="mono">./excli-interface search_records -json '{...AS-REQ history for 10.20.31.144, -30d...}'</td><td class="mono">21:39:41</td><td>Session start 14:03:12Z; AES256 baseline · <code>evidence/records/kerberos-session-baseline.json</code></td></tr>
     <tr id="E6"><td><span class="eid">E6</span></td><td>Auth records</td><td class="mono">./excli-interface search_records -json '{...logons by 19 SPN accounts since 18:22Z...}'</td><td class="mono">21:40:27</td><td>0 events · <code>evidence/records/roasted-account-logons.json</code></td></tr>
     <tr id="E7"><td><span class="eid">E7</span></td><td>Device metrics</td><td class="mono">./excli-interface execute_metric_query -json '{...bytes_out for device 10.20.31.144, 1h buckets...}'</td><td class="mono">21:41:05</td><td>No volume anomaly vs 7-day baseline · <code>evidence/metrics/wkstn4471-bytes-out.json</code></td></tr>
   </table>
 </section>
 
-<!-- 10. LIMITS AND OPEN QUESTIONS -->
+<!-- 10a. INDICATORS (required for a True Positive; otherwise delete if nothing is machine-usable) -->
 <section>
-  <div class="sec-head"><span class="sec-num">8</span><h2>Limits and Open Questions</h2></div>
+  <div class="sec-head"><span class="sec-num">8</span><h2>Indicators</h2></div>
+  <p class="sec-sub">Every machine-usable value the evidence supports, for blocking and hunting. Copy exactly; one value per row.</p>
+  <table>
+    <tr><th style="width:110px">Type</th><th>Value</th><th>Context</th><th style="width:150px">First / last seen (UTC)</th><th style="width:70px">Evidence</th></tr>
+    <tr><td>IP</td><td class="mono">10.20.31.144</td><td>WKSTN-4471: SPN enumeration, TGS burst, SYSVOL reads</td><td class="mono">18:21:33 / 18:25:41</td><td><a class="evref" href="#E2">E2</a> <a class="evref" href="#E3">E3</a> <a class="evref" href="#E4">E4</a></td></tr>
+    <tr><td>Account</td><td class="mono">j.lawson@CORP.EXAMPLE</td><td>Principal on every TGS-REQ in the burst</td><td class="mono">18:22:07 / 18:22:48</td><td><a class="evref" href="#E2">E2</a></td></tr>
+    <tr><td>LDAP filter</td><td class="mono">(servicePrincipalName=*)</td><td>Wildcard SPN query to dc01.corp.example, first in 30 days</td><td class="mono">18:21:33</td><td><a class="evref" href="#E4">E4</a></td></tr>
+  </table>
+</section>
+
+<!-- 11. LIMITS AND OPEN QUESTIONS -->
+<section>
+  <div class="sec-head"><span class="sec-num">9</span><h2>Limits and Open Questions</h2></div>
   <div class="bucket" data-kind="clean">
     <h3>Checked and clean</h3>
     <ul>
@@ -592,9 +604,23 @@ td.mono,td .mono{word-break:break-word}
   </div>
 </section>
 
-<!-- 11. RECOMMENDED NEXT STEPS -->
+<!-- 12. CONTROL GAPS OBSERVED (delete only if none was observed) -->
 <section>
-  <div class="sec-head"><span class="sec-num">9</span><h2>Recommended Next Steps</h2></div>
+  <div class="sec-head"><span class="sec-num">10</span><h2>Control Gaps Observed</h2></div>
+  <p class="sec-sub">Security controls absent, misconfigured, or not yet deployed on the affected assets during the incident window &mdash; distinct from the sensor visibility limits in &sect;9. Each entry names the control, the evidence it was absent, and the consequence for this incident.</p>
+  <table>
+    <thead><tr><th>Control</th><th>Evidence it was absent</th><th>Consequence for this incident</th></tr></thead>
+    <tbody>
+      <tr><td>Endpoint agent on WKSTN-4471</td><td>Endpoint team reports the agent installer still pending on the host on the day of the activity</td><td>No process lineage available to answer Q3 (see &sect;9, Could not determine)</td></tr>
+      <tr><td>Threat-intel feed</td><td>No threat collections configured on this console</td><td>&ldquo;No IOC hit&rdquo; is not evidence of clean here, and must not be reported as one</td></tr>
+      <tr><td>RC4 (etype 23) issuance policy</td><td>23 TGS-REQs served with etype 23 to a non-admin subnet (E2)</td><td>Every ticket issued in the window is offline-crackable</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 13. RECOMMENDED NEXT STEPS -->
+<section>
+  <div class="sec-head"><span class="sec-num">11</span><h2>Recommended Next Steps</h2></div>
   <div class="step" data-urgency="now"><span class="upill">Contain / Respond</span>
     <div class="body"><b>Isolate WKSTN-4471; reset all 19 exposed service accounts</b> (rotate to 25+ character random passwords or gMSAs); suspend j.lawson pending endpoint review. Treat every RC4-issued hash as crackable.</div>
   </div>
