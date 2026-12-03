@@ -9,10 +9,12 @@ For an operations investigation: outage, degradation, latency, capacity, reliabi
 
 ## Structure
 
+Numbers match the template's section markers (`<!-- 8. ROOT CAUSE AND CONTRIBUTING FACTORS -->`).
+
 1. **Title / subtitle.**
 2. **Status banner** — three cells: *Status* · *Root Cause* (state + confidence) · *Severity*.
 3. **Executive Summary** — what broke, who felt it and for how long, why, what was done, what remains. Stands alone.
-4. **Impact and Key Numbers** — duration, % requests/users affected, latency vs. baseline, error counts, MTTD/MTTR, SLO budget burned.
+4. **Impact and Key Numbers** — duration, % requests/users affected, latency vs. baseline, error counts, MTTD/MTTR, SLO budget burned. **Required in this type** — unlike the optional SOC Key Numbers, never delete it: leadership reads duration and blast radius from here.
 5. **Affected Systems** — each with role (`culprit|affected|dependency|infra|external`) and criticality (revenue path, single point of failure).
 6. **Timeline** — first symptom → detection → escalation → diagnosis → mitigation → recovery, UTC. Include the failure-chain flow (Trigger → Fault → Propagation → Impact → Recovery) when the path is known.
 7. **Diagnostic Questions and Findings** — Q&A; one-line answer, why it mattered, `[Observed]`/`[Assessed]`, evidence refs, confidence.

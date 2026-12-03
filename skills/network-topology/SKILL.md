@@ -13,6 +13,11 @@ Your entire job is to produce one file: **`evidence/topology/topology.json`**.
 The server picks it up when the turn ends, computes positions, and stores it as a
 versioned snapshot. Get the schema in §4 exactly right and everything downstream works.
 
+This skill maps devices and who-talks-to-whom. For **application** discovery — what
+sits behind a VIP, how an app's tiers are wired, HTTP Host / TLS SNI clustering, and
+which device groups and tags to recommend — use `extrahop-discovery`; its findings can
+feed a map built here.
+
 ## 1. Execution contract
 
 1. Use `workspace-organization` before writing files.
