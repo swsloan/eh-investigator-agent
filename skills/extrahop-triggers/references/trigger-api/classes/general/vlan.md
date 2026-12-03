@@ -12,7 +12,7 @@
   ],
   "section": "general-purpose-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -22,4 +22,4 @@ The `VLAN` class represents a VLAN on the network.
 
 #### Instance properties
 
-- **id: Number**: The numerical ID for a VLAN.
+- **id: Number**: The numeric ID for a VLAN.

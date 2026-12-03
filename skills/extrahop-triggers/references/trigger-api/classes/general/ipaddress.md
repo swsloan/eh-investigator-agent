@@ -29,7 +29,7 @@
   ],
   "section": "general-purpose-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -42,7 +42,7 @@ The `IPAddress` class enables you to retrieve IP address attributes. The IPAddre
 - **IPAddress(ip: String | Number, mask: Number)**: Constructor for the IPAddress class that takes two parameters:
 
 - **ip: String**: The IP address string in CIDR format.
-- **mask: Number**: The optional subnet mask in a numerical format, representing the number of leftmost '1' bits in the mask (optional).
+- **mask: Number**: The optional subnet mask in a numeric format, representing the number of leftmost '1' bits in the mask (optional).
 
 #### Instance methods
 
@@ -62,7 +62,7 @@ if ((Flow.ipaddr1.mask(24).toString() === "173.194.33.0")||
 {Flow.setApplication("My L4 App");}
 ```
 
-The `mask` parameter specifies the subnet mask in a numerical format, representing the number of leftmost '1' bits in the mask (optional).
+The `mask` parameter specifies the subnet mask in a numeric format, representing the number of leftmost '1' bits in the mask (optional).
 - **toJSON(): String**: Converts the IPAddress object to JSON format.
 - **toString(): String**: Converts the IPAddress object to a printable string as shown in the following example:
 
@@ -84,7 +84,11 @@ if the IP address is a broadcast address.
 
 `true`
 
-if the IP address is external to your network.
+if the IP address is external to your network. You can specify IP addresses and CIDR blocks as internal or external to your network by
+
+[creating network localities](https://docs.extrahop.com/26.4/network-localities-specify)
+
+.
 - **isLinkLocal: Boolean**: The value is
 
 `true`

@@ -5,7 +5,7 @@
   "name": "Global functions",
   "section": "global-functions",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -59,7 +59,7 @@ var badUserAgents = cache("badUserAgents", jbossUserAgents);
 
 . You can
 
-[tune detections](https://docs.extrahop.com/26.2/detections-manage)
+[tune detections](https://docs.extrahop.com/26.4/detections-manage)
 
 to hide multiple detections with the same type. The string can only contain letters, numbers, and underscores.
 - **options: Object**: An object that specifies the following properties for the detection:

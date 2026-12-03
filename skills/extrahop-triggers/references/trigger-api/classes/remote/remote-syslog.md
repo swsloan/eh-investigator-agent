@@ -26,7 +26,7 @@
   "properties": [],
   "section": "open-data-stream-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -34,7 +34,7 @@
 
 The `Remote.Syslog` class enables you to create remote syslog messages and send message data to a Syslog open data stream (ODS).
 
-You must first configure a syslog ODS target from the Administration settings, which requires system and access administration privileges. For configuration information, see the [Open Data Streams](https://docs.extrahop.com/26.2/open-data-streams) section in the [Sensor Administration Guide](https://docs.extrahop.com/26.2/eh-admin-ui-guide).
+You must first configure a syslog ODS target from the Administration settings, which requires system and access administration privileges. For configuration information, see the [Open Data Streams](https://docs.extrahop.com/26.4/open-data-streams) section in the [Sensor Administration Guide](https://docs.extrahop.com/26.4/eh-admin-ui-guide).
 
 | Note: | If submitting an rsyslog message succeeds, the APIs will return true. In the case of either success or failure, the trigger will continue to execute as a failure to submit an rsyslog message is a "soft" failure. Incorrect usage of the APIs, in other words, calling them with the wrong number or type of arguments, will still result in trigger execution stopping. |
 | --- | --- |

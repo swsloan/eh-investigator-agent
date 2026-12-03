@@ -44,7 +44,7 @@
   ],
   "section": "protocol-and-network-data-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -59,19 +59,18 @@ The `RPC` class enables you to store metrics and access properties from Microsof
 
 #### Methods
 
-- **commitRecord(): void**: Sends a record to the configured recordstore on an
+- **commitRecord(): void**: Commits a record to the configured recordstore. Only one record is committed per trigger event, even if the
 
-`RPC_REQUEST`
+`commitRecord()`
 
-or
+method is called multiple times for the same event.
 
-`RPC_RESPONSE`
+If this method is called without a parameter, the record contains the built-in record properties for the `RPC` class, which you can see below in the `record` property description
 
-event.
+If this method is called with a parameter, the record contains the specified custom record fields in addition to the built-in fields. You specify custom record fields as key-value pairs in the extensions object. The key is the name of the custom record field and the value is the value of the field. For more information, see [Add a custom field to a built-in record type](https://docs.extrahop.com/26.4/add-custom-field-to-records).
 
-To view the default properties committed to the record object, see the `record` property below.
-
-For built-in records, each unique record is committed only once, even if the `commitRecord()` method is called multiple times for the same unique record.
+| Note: | Ensure that custom record field names do not duplicate the names of built-in record fields. Custom record fields with duplicate names are ignored. |
+| --- | --- |
 
 #### Properties
 
@@ -94,6 +93,7 @@ Access only on `RPC_RESPONSE` events; otherwise, an error will occur.
 
 | Interface | Operation |
 | --- | --- |
+| `AT-Scheduler Service` | `JobAdd` |
 | `Service Control Manager` | `RCreateServiceW` `RCreateServiceA` `RCreateServiceWOW64A` `RCreateServiceWOW64W` `RCreateWowService` |
 | `IWbemServices` | `ExecMethod` `ExecMethodAsync` If the method is `Win32_Service:Create`, the `commandLine` property is the value specified in the `PathName` parameter. If the method is `Win32_Process:Create`, the `commandLine` property is the value specified in the `CommandLine` parameter. For all other methods, the `commandLine` property is `null`. |
 | `IDispatch` | `Invoke` |
@@ -139,7 +139,7 @@ and
 `ept_map`
 
 .
-- **opnum: Number**: The opnum of the RPC operation. The opnum is the numerical ID of the RPC operation.
+- **opnum: Number**: The opnum of the RPC operation. The opnum is the numeric ID of the RPC operation.
 - **payload: Buffer | null**: The
 
 [Buffer](#buffer)

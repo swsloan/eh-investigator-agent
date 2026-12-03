@@ -48,7 +48,7 @@
   ],
   "section": "protocol-and-network-data-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -64,23 +64,18 @@ RDP (Remote Desktop Protocol) is a proprietary protocol created by Microsoft tha
 
 #### Methods
 
-- **commitRecord(): void**: Sends a record to the configured recordstore on an
+- **commitRecord(): void**: Commits a record to the configured recordstore. Only one record is committed per trigger event, even if the
 
-`RDP_OPEN`
+`commitRecord()`
 
-,
+method is called multiple times for the same event.
 
-`RDP_CLOSE`
+If this method is called without a parameter, the record contains the built-in record properties for the `RDP` class, which you can see below in the `record` property description
 
-, or
+If this method is called with a parameter, the record contains the specified custom record fields in addition to the built-in fields. You specify custom record fields as key-value pairs in the extensions object. The key is the name of the custom record field and the value is the value of the field. For more information, see [Add a custom field to a built-in record type](https://docs.extrahop.com/26.4/add-custom-field-to-records).
 
-`RDP_TICK`
-
-event.
-
-The event determines which properties are committed to the record object. To view the default properties committed to the record object, see the `record` property below.
-
-For built-in records, each unique record is committed only once, even if the `commitRecord()` method is called multiple times for the same unique record.
+| Note: | Ensure that custom record field names do not duplicate the names of built-in record fields. Custom record fields with duplicate names are ignored. |
+| --- | --- |
 
 #### Properties
 
@@ -251,6 +246,6 @@ Access only on `RDP_TICK` events; otherwise, an error will occur.
 - **selectedProtocol: String**: The selected security protocol.
 - **user: String**: The username, if available. In some cases, such as when login events are encrypted and the sensor has not been configured to
 
-[decrypt the traffic](https://docs.extrahop.com/26.2/ssl-decryption-concepts)
+[decrypt the traffic](https://docs.extrahop.com/26.4/ssl-decryption-concepts)
 
 , the username is unavailable.

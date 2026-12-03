@@ -28,7 +28,7 @@
   "properties": [],
   "section": "open-data-stream-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -36,7 +36,7 @@
 
 The `Remote.MongoDB` class enables you to insert, remove, and update MongoDB document collections through a MongoDB open data stream (ODS).
 
-You must first configure a MongoDB ODS target from the Administration settings, which requires system and access administration privileges. For configuration information, see the [Open Data Streams](https://docs.extrahop.com/26.2/open-data-streams) section in the [Sensor Administration Guide](https://docs.extrahop.com/26.2/eh-admin-ui-guide).
+You must first configure a MongoDB ODS target from the Administration settings, which requires system and access administration privileges. For configuration information, see the [Open Data Streams](https://docs.extrahop.com/26.4/open-data-streams) section in the [Sensor Administration Guide](https://docs.extrahop.com/26.4/eh-admin-ui-guide).
 
 #### Methods
 

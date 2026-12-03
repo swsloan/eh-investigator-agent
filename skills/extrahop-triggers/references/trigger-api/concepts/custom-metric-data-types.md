@@ -5,7 +5,7 @@
   "name": "Data types for custom metrics",
   "section": "data-types-for-custom-metrics",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -34,4 +34,4 @@ Custom metrics are supported for the following source types:
 - [FlowInterface](#flowinterface)
 - [FlowNetwork](#flownetwork)
 
-For more information about the differences between top-level and detail metrics, see the [Metrics FAQ](https://docs.extrahop.com/26.2/metrics-faq/#what-is-the-difference-between-toplevel-and-detail-metrics).
+For more information about the differences between top-level and detail metrics, see the [Metrics FAQ](https://docs.extrahop.com/26.4/metrics-faq/#what-is-the-difference-between-toplevel-and-detail-metrics).

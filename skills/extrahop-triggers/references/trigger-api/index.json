@@ -1,10 +1,10 @@
 {
   "source": {
     "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-    "doc_version": "26.2",
-    "last_modified": "Tue, 07 Jul 2026 09:23:14 GMT",
-    "generated_at": "2026-07-09T13:09:52.257725+00:00",
-    "generated_files": 103
+    "doc_version": "26.4",
+    "last_modified": "Tue, 27 Oct 2026 19:58:03 GMT",
+    "generated_at": "2026-11-01T17:52:24.161025+00:00",
+    "generated_files": 104
   },
   "records": [
     {
@@ -14,7 +14,7 @@
       "section": "overview",
       "name": "Overview",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2"
+      "source_version": "26.4"
     },
     {
       "path": "concepts/resources.md",
@@ -23,7 +23,7 @@
       "section": "trigger-api-resources",
       "name": "Trigger API resources",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2"
+      "source_version": "26.4"
     },
     {
       "path": "concepts/custom-metric-data-types.md",
@@ -32,7 +32,7 @@
       "section": "data-types-for-custom-metrics",
       "name": "Data types for custom metrics",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2"
+      "source_version": "26.4"
     },
     {
       "path": "global-functions.md",
@@ -41,7 +41,7 @@
       "section": "global-functions",
       "name": "Global functions",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2"
+      "source_version": "26.4"
     },
     {
       "path": "classes/general/application.md",
@@ -51,7 +51,7 @@
       "name": "Application",
       "anchor": "application",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "commit(id: String): void",
@@ -92,7 +92,7 @@
       "name": "Buffer",
       "anchor": "buffer",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "Buffer(string: String | format: String)",
@@ -122,7 +122,7 @@
       "name": "Detection",
       "anchor": "detection",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "DETECTION_UPDATE"
       ],
@@ -163,7 +163,7 @@
       "name": "Device",
       "anchor": "device",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "Device(id: String)",
@@ -207,6 +207,7 @@
         "ipaddrs: Array",
         "isGateway: Boolean",
         "isL3: Boolean",
+        "lldpName: String",
         "netbiosName: String",
         "vlanId: Number"
       ],
@@ -230,7 +231,7 @@
       "name": "Discover",
       "anchor": "discover",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "NEW_APPLICATION",
         "NEW_DEVICE"
@@ -252,7 +253,7 @@
       "name": "ExternalData",
       "anchor": "externaldata",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "EXTERNAL_DATA"
       ],
@@ -271,7 +272,7 @@
       "name": "Flow",
       "anchor": "flow",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "FLOW_CLASSIFY",
         "FLOW_DETACH",
@@ -371,7 +372,7 @@
       "name": "FlowInterface",
       "anchor": "flowinterface",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "FlowInterface(id: string)",
@@ -410,7 +411,7 @@
       "name": "FlowNetwork",
       "anchor": "flownetwork",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "FlowNetwork(id: string)",
@@ -449,7 +450,7 @@
       "name": "GeoIP",
       "anchor": "geoip",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "getCountry(ipaddr: IPAddress): Object",
@@ -475,7 +476,7 @@
       "name": "IPAddress",
       "anchor": "ipaddress",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "IPAddress(ip: String | Number, mask: Number)",
@@ -508,7 +509,7 @@
       "name": "Network",
       "anchor": "network",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "metricAddCount(metric_name: String, count: Number, options: Object):void",
@@ -547,7 +548,7 @@
       "name": "Session",
       "anchor": "session",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SESSION_EXPIRE",
         "TIMER_30SEC"
@@ -579,7 +580,7 @@
       "name": "System",
       "anchor": "system",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [],
       "properties": [
@@ -598,7 +599,7 @@
       "name": "ThreatIntel",
       "anchor": "threatintel",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "hasIP(address: IPAddress): boolean",
@@ -618,7 +619,7 @@
       "name": "Trigger",
       "anchor": "trigger",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [],
       "properties": [
@@ -634,7 +635,7 @@
       "name": "VLAN",
       "anchor": "vlan",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [],
       "properties": [
@@ -650,7 +651,7 @@
       "name": "AAA",
       "anchor": "aaa",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "AAA_REQUEST",
         "AAA_RESPONSE"
@@ -698,7 +699,7 @@
       "name": "ActiveMQ",
       "anchor": "activemq",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "ACTIVEMQ_MESSAGE"
       ],
@@ -747,7 +748,7 @@
       "name": "AJP",
       "anchor": "ajp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "AJP_REQUEST",
         "AJP_RESPONSE"
@@ -791,7 +792,7 @@
       "name": "BACnet",
       "anchor": "bacnet",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "BACNET_MESSAGE"
       ],
@@ -819,7 +820,7 @@
       "name": "CDP",
       "anchor": "cdp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "CDP_FRAME"
       ],
@@ -844,7 +845,7 @@
       "name": "CIFS",
       "anchor": "cifs",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "CIFS_REQUEST",
         "CIFS_RESPONSE"
@@ -925,7 +926,7 @@
       "name": "DB",
       "anchor": "db",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "DB_REQUEST",
         "DB_RESPONSE"
@@ -985,7 +986,7 @@
       "name": "DHCP",
       "anchor": "dhcp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "DHCP_REQUEST",
         "DHCP_RESPONSE"
@@ -1032,7 +1033,7 @@
       "name": "DHCP6",
       "anchor": "dhcp6",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "DHCP6_REQUEST",
         "DHCP6_RESPONSE"
@@ -1065,7 +1066,7 @@
       "name": "DICOM",
       "anchor": "dicom",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "DICOM_REQUEST",
         "DICOM_RESPONSE"
@@ -1116,7 +1117,7 @@
       "name": "DNP3",
       "anchor": "dnp3",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "DNP3_REQUEST",
         "DNP3_RESPONSE"
@@ -1142,7 +1143,7 @@
       "name": "DNS",
       "anchor": "dns",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "DNS_REQUEST",
         "DNS_RESPONSE"
@@ -1199,7 +1200,7 @@
       "name": "FIX",
       "anchor": "fix",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "FIX_REQUEST",
         "FIX_RESPONSE"
@@ -1236,7 +1237,7 @@
       "name": "FTP",
       "anchor": "ftp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "FTP_REQUEST",
         "FTP_RESPONSE"
@@ -1281,7 +1282,7 @@
       "name": "HL7",
       "anchor": "hl7",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "HL7_REQUEST",
         "HL7_RESPONSE"
@@ -1315,7 +1316,7 @@
       "name": "HTTP",
       "anchor": "http",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "HTTP_REQUEST",
         "HTTP_RESPONSE"
@@ -1327,6 +1328,7 @@
       ],
       "properties": [
         "age: Number",
+        "clientPrincipalName: String | Null",
         "contentType: String",
         "cookies: Array",
         "encryptionProtocol: String",
@@ -1412,7 +1414,7 @@
       "name": "IBMMQ",
       "anchor": "ibmmq",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "IBMMQ_REQUEST",
         "IBMMQ_RESPONSE"
@@ -1465,7 +1467,7 @@
       "name": "ICA",
       "anchor": "ica",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "ICA_AUTH",
         "ICA_CLOSE",
@@ -1533,7 +1535,7 @@
       "name": "ICMP",
       "anchor": "icmp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "ICMP_MESSAGE"
       ],
@@ -1575,7 +1577,7 @@
       "name": "Kerberos",
       "anchor": "kerberos",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "KERBEROS_REQUEST",
         "KERBEROS_RESPONSE"
@@ -1620,7 +1622,7 @@
       "name": "LDAP",
       "anchor": "ldap",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "LDAP_REQUEST",
         "LDAP_RESPONSE"
@@ -1676,7 +1678,7 @@
       "name": "LLDP",
       "anchor": "lldp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "LLDP_FRAME"
       ],
@@ -1694,6 +1696,7 @@
         "portId: Buffer",
         "portIdSubtype: Number",
         "source: Device",
+        "systemName: String",
         "ttl: Number"
       ],
       "examples": []
@@ -1706,7 +1709,7 @@
       "name": "LLMNR",
       "anchor": "llmnr",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "LLMNR_REQUEST",
         "LLMNR_RESPONSE"
@@ -1738,6 +1741,45 @@
       "examples": []
     },
     {
+      "path": "classes/protocol/mcp.md",
+      "doc_kind": "class",
+      "api_area": "trigger-api",
+      "section": "protocol-and-network-data-classes",
+      "name": "MCP",
+      "anchor": "mcp",
+      "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
+      "source_version": "26.4",
+      "events": [
+        "MCP_REQUEST",
+        "MCP_RESPONSE",
+        "MCP_NOTIFICATION"
+      ],
+      "methods": [
+        "commitRecord(): void"
+      ],
+      "properties": [
+        "arguments: String | Null",
+        "results: String | Null",
+        "clientName: String | Null",
+        "clientVersion: String | Null",
+        "error: String | Null",
+        "errorCode: Number | Null",
+        "id: String | Null",
+        "isServerReq: String | Null",
+        "method: String | Null",
+        "promptName: String | Null",
+        "protocolVersion: String | Null",
+        "record: Object",
+        "resourceURI: String | Null",
+        "sessionId: String | Null",
+        "serverName: String | Null",
+        "serverVersion: String | Null",
+        "toolName: String | Null",
+        "taskId: String | Null"
+      ],
+      "examples": []
+    },
+    {
       "path": "classes/protocol/memcache.md",
       "doc_kind": "class",
       "api_area": "trigger-api",
@@ -1745,7 +1787,7 @@
       "name": "Memcache",
       "anchor": "memcache",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "MEMCACHE_REQUEST",
         "MEMCACHE_RESPONSE"
@@ -1794,7 +1836,7 @@
       "name": "Modbus",
       "anchor": "modbus",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "MODBUS_REQUEST",
         "MODBUS_RESPONSE"
@@ -1841,7 +1883,7 @@
       "name": "MongoDB",
       "anchor": "mongodb",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "MONGODB_REQUEST",
         "MONGODB_RESPONSE"
@@ -1889,7 +1931,7 @@
       "name": "MSMQ",
       "anchor": "msmq",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "MSMQ_MESSAGE"
       ],
@@ -1932,7 +1974,7 @@
       "name": "NetFlow",
       "anchor": "netflow",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "NETFLOW_RECORD"
       ],
@@ -1982,7 +2024,7 @@
       "name": "NFS",
       "anchor": "nfs",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "NFS_REQUEST",
         "NFS_RESPONSE"
@@ -2037,7 +2079,7 @@
       "name": "NMF",
       "anchor": "nmf",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "NMF_RECORD"
       ],
@@ -2061,7 +2103,7 @@
       "name": "NTLM",
       "anchor": "ntlm",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "NTLM_MESSAGE"
       ],
@@ -2091,7 +2133,7 @@
       "name": "NTP",
       "anchor": "ntp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "NTP_MESSAGE"
       ],
@@ -2128,7 +2170,7 @@
       "name": "POP3",
       "anchor": "pop3",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "POP3_REQUEST",
         "POP3_RESPONSE"
@@ -2175,7 +2217,7 @@
       "name": "QUIC",
       "anchor": "quic",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "QUIC_CLOSE",
         "QUIC_OPEN"
@@ -2219,7 +2261,7 @@
       "name": "RDP",
       "anchor": "rdp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "RDP_CLOSE",
         "RDP_OPEN",
@@ -2271,7 +2313,7 @@
       "name": "Redis",
       "anchor": "redis",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "REDIS_REQUEST",
         "REDIS_RESPONSE"
@@ -2316,7 +2358,7 @@
       "name": "RFB",
       "anchor": "rfb",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "RFB_CLOSE",
         "RFB_OPEN",
@@ -2354,7 +2396,7 @@
       "name": "RPC",
       "anchor": "rpc",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "RPC_REQUEST",
         "RPC_RESPONSE"
@@ -2402,7 +2444,7 @@
       "name": "RTCP",
       "anchor": "rtcp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "RTCP_MESSAGE"
       ],
@@ -2484,7 +2526,7 @@
       "name": "RTP",
       "anchor": "rtp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "RTP_CLOSE",
         "RTP_OPEN",
@@ -2520,7 +2562,7 @@
       "name": "SCCP",
       "anchor": "sccp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SCCP_MESSAGE"
       ],
@@ -2569,7 +2611,7 @@
       "name": "SDP",
       "anchor": "sdp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [],
       "properties": [
@@ -2603,7 +2645,7 @@
       "name": "SFlow",
       "anchor": "sflow",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SFLOW_RECORD"
       ],
@@ -2638,7 +2680,7 @@
       "name": "SIP",
       "anchor": "sip",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SIP_REQUEST",
         "SIP_RESPONSE"
@@ -2685,7 +2727,7 @@
       "name": "SLP",
       "anchor": "slp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SLP_MESSAGE"
       ],
@@ -2709,7 +2751,7 @@
       "name": "SMPP",
       "anchor": "smpp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SMPP_REQUEST",
         "SMPP_RESPONSE"
@@ -2741,7 +2783,7 @@
       "name": "SMTP",
       "anchor": "smtp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SMTP_OPEN",
         "SMTP_REQUEST",
@@ -2792,7 +2834,7 @@
       "name": "SNMP",
       "anchor": "snmp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SNMP_REQUEST",
         "SNMP_RESPONSE",
@@ -2819,7 +2861,7 @@
       "name": "SOCKS",
       "anchor": "socks",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SOCKS_REQUEST",
         "SOCKS_RESPONSE"
@@ -2850,7 +2892,7 @@
       "name": "SSH",
       "anchor": "ssh",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SSH_CLOSE",
         "SSH_OPEN",
@@ -2860,6 +2902,8 @@
         "commitRecord(): void"
       ],
       "properties": [
+        "authFailures: Number",
+        "authSuccesses: Number",
         "clientBytes: Number",
         "clientCipherAlgorithm: String",
         "clientCompressionAlgorithm: String",
@@ -2917,7 +2961,7 @@
       "name": "SSL",
       "anchor": "ssl",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "SSL_ALERT",
         "SSL_CLOSE",
@@ -3064,7 +3108,7 @@
       "name": "TCP",
       "anchor": "tcp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "TCP_CLOSE",
         "TCP_OPEN",
@@ -3115,7 +3159,7 @@
       "name": "Telnet",
       "anchor": "telnet",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "TELNET_MESSAGE"
       ],
@@ -3150,7 +3194,7 @@
       "name": "TFTP",
       "anchor": "tftp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "TFTP_REQUESTS",
         "TFTP_RESPONSE"
@@ -3180,7 +3224,7 @@
       "name": "Turn",
       "anchor": "turn",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [],
       "properties": [
@@ -3206,7 +3250,7 @@
       "name": "UDP",
       "anchor": "udp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "UDP_PAYLOAD"
       ],
@@ -3222,7 +3266,7 @@
       "name": "WebSocket",
       "anchor": "websocket",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "WEBSOCKET_OPEN",
         "WEBSOCKET_CLOSE",
@@ -3264,7 +3308,7 @@
       "name": "WSMAN",
       "anchor": "wsman",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "WSMAN_REQUEST",
         "WSMAN_RESPONSE"
@@ -3298,7 +3342,7 @@
       "name": "Remote.HTTP",
       "anchor": "remotehttp",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "delete",
@@ -3334,7 +3378,7 @@
       "name": "Remote.Kafka",
       "anchor": "remotekafka",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "send",
@@ -3359,7 +3403,7 @@
       "name": "Remote.MongoDB",
       "anchor": "remotemongodb",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "insert",
@@ -3391,7 +3435,7 @@
       "name": "Remote.Raw",
       "anchor": "remoteraw",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "send",
@@ -3413,7 +3457,7 @@
       "name": "Remote.Syslog",
       "anchor": "remotesyslog",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "emerg(message:String):void",
@@ -3443,7 +3487,7 @@
       "name": "Remote",
       "anchor": "remote",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "REMOTE_RESPONSE"
       ],
@@ -3465,7 +3509,7 @@
       "name": "AlertRecord",
       "anchor": "alertrecord",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "ALERT_RECORD_COMMIT"
       ],
@@ -3489,7 +3533,7 @@
       "name": "Dataset",
       "anchor": "dataset",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "percentile(...): Array | Number"
@@ -3507,7 +3551,7 @@
       "name": "MetricCycle",
       "anchor": "metriccycle",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "METRIC_CYCLE_BEGIN",
         "METRIC_CYCLE_END"
@@ -3530,7 +3574,7 @@
       "name": "MetricRecord",
       "anchor": "metricrecord",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [
         "METRIC_RECORD_COMMIT"
       ],
@@ -3554,7 +3598,7 @@
       "name": "Sampleset",
       "anchor": "sampleset",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [],
       "properties": [
@@ -3574,7 +3618,7 @@
       "name": "Topnset",
       "anchor": "topnset",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2",
+      "source_version": "26.4",
       "events": [],
       "methods": [
         "findEntries(key: IPAddress | String | Object): Array",
@@ -3595,7 +3639,7 @@
       "section": "deprecated-api-elements",
       "name": "Deprecated API elements",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2"
+      "source_version": "26.4"
     },
     {
       "path": "advanced-trigger-options.md",
@@ -3604,16 +3648,16 @@
       "section": "advanced-trigger-options",
       "name": "Advanced trigger options",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2"
+      "source_version": "26.4"
     },
     {
       "path": "examples.md",
       "doc_kind": "reference_section",
       "api_area": "trigger-api",
-      "section": "examples-349",
+      "section": "examples-353",
       "name": "Examples",
       "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-      "source_version": "26.2"
+      "source_version": "26.4"
     }
   ]
 }

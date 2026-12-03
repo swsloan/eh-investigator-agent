@@ -22,7 +22,7 @@
   "properties": [],
   "section": "general-purpose-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -32,7 +32,7 @@ The `GeoIP` class enables you to retrieve the approximate country-level or city-
 
 #### Methods
 
-Values returned by GeoIP methods are obtained from the [MaxMind GeoLite2 country or city databases](https://dev.maxmind.com/geoip/docs/databases/city-and-country/) unless configured otherwise by the [Geomap Data Source](https://docs.extrahop.com/26.2/eh-admin-ui-guide/#geomap-data-source) settings in the Administration settings.
+Values returned by GeoIP methods are obtained from the [MaxMind GeoLite2 country or city databases](https://dev.maxmind.com/geoip/docs/databases/city-and-country/) unless configured otherwise by the [Geomap Data Source](https://docs.extrahop.com/26.4/eh-admin-ui-guide/#geomap-data-source) settings in the Administration settings.
 
 From the Geomap Data Source settings, you can upload custom databases and specify which database to reference by default for city or country lookups.
 

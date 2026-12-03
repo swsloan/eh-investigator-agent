@@ -34,6 +34,7 @@ Use this to quickly determine whether a class exposes `commitRecord()` and which
 | LDAP | protocol-and-network-data-classes | LDAP_REQUEST, LDAP_RESPONSE | yes | [LDAP](classes/protocol/ldap.md) |
 | LLDP | protocol-and-network-data-classes | LLDP_FRAME | no | [LLDP](classes/protocol/lldp.md) |
 | LLMNR | protocol-and-network-data-classes | LLMNR_REQUEST, LLMNR_RESPONSE | yes | [LLMNR](classes/protocol/llmnr.md) |
+| MCP | protocol-and-network-data-classes | MCP_REQUEST, MCP_RESPONSE, MCP_NOTIFICATION | yes | [MCP](classes/protocol/mcp.md) |
 | Memcache | protocol-and-network-data-classes | MEMCACHE_REQUEST, MEMCACHE_RESPONSE | yes | [Memcache](classes/protocol/memcache.md) |
 | Modbus | protocol-and-network-data-classes | MODBUS_REQUEST, MODBUS_RESPONSE | yes | [Modbus](classes/protocol/modbus.md) |
 | MongoDB | protocol-and-network-data-classes | MONGODB_REQUEST, MONGODB_RESPONSE | yes | [MongoDB](classes/protocol/mongodb.md) |

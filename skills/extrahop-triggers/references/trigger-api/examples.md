@@ -3,9 +3,9 @@
   "api_area": "trigger-api",
   "doc_kind": "reference_section",
   "name": "Examples",
-  "section": "examples-349",
+  "section": "examples-353",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -66,7 +66,7 @@ else {
 
 The trigger in this example sends data to the Microsoft Azure Table storage service through an HTTP open data stream (ODS).
 
-You must first configure an HTTP open data stream from the Administration settings before you create the trigger. The ODS configuration contains the authentication information required to sign in to your Microsoft Azure service. For configuration information, see [Configure an HTTP target for an open data stream](https://docs.extrahop.com/26.2/eh-admin-ui-guide/#configure-an-http-target-for-an-open-data-stream) in the [ExtraHop Admin UI Guide](https://docs.extrahop.com/26.2/eh-admin-ui-guide/).
+You must first configure an HTTP open data stream from the Administration settings before you create the trigger. The ODS configuration contains the authentication information required to sign in to your Microsoft Azure service. For configuration information, see [Configure an HTTP target for an open data stream](https://docs.extrahop.com/26.4/eh-admin-ui-guide/#configure-an-http-target-for-an-open-data-stream) in the [ExtraHop Admin UI Guide](https://docs.extrahop.com/26.4/eh-admin-ui-guide/).
 
 Run the trigger on the following events: `HTTP_RESPONSE`
 
@@ -275,7 +275,7 @@ Device.metricAddDetailSampleset("db_proc_time_detail",
 
 The trigger in this example discovers when a new device is detected on the ExtraHop system and creates remote syslog messages that contain device attributes.
 
-You must first configure a remote open data stream from the Administration settings before you create the trigger. The ODS configuration specifies the location of the remote syslog server. For configuration information, see [Configure a syslog target for an open data stream](https://docs.extrahop.com/26.2/eh-admin-ui-guide/#configure-a-syslog-target-for-an-open-data-stream) in the [ExtraHop Admin UI Guide](https://docs.extrahop.com/26.2/eh-admin-ui-guide/).
+You must first configure a remote open data stream from the Administration settings before you create the trigger. The ODS configuration specifies the location of the remote syslog server. For configuration information, see [Configure a syslog target for an open data stream](https://docs.extrahop.com/26.4/eh-admin-ui-guide/#configure-a-syslog-target-for-an-open-data-stream) in the [ExtraHop Admin UI Guide](https://docs.extrahop.com/26.4/eh-admin-ui-guide/).
 
 Run the trigger on the following events: `NEW_DEVICE`
 
@@ -295,7 +295,7 @@ Remote.Syslog.info('Discovered device ' + dev.id + ' (hwaddr: ' + dev.hwaddr + '
 
 The trigger in this example sends data to an Elasticsearch server through an HTTP open data stream (ODS).
 
-You must first configure an HTTP open data stream from the Administration settings before you create the trigger. The ODS configuration specifies the Elasticsearch target and any required authentication credentials. For configuration information, see [Configure an HTTP target for an open data stream](https://docs.extrahop.com/26.2/eh-admin-ui-guide/#configure-an-http-target-for-an-open-data-stream) in the [ExtraHop Admin UI Guide](https://docs.extrahop.com/26.2/eh-admin-ui-guide/).
+You must first configure an HTTP open data stream from the Administration settings before you create the trigger. The ODS configuration specifies the Elasticsearch target and any required authentication credentials. For configuration information, see [Configure an HTTP target for an open data stream](https://docs.extrahop.com/26.4/eh-admin-ui-guide/#configure-an-http-target-for-an-open-data-stream) in the [ExtraHop Admin UI Guide](https://docs.extrahop.com/26.4/eh-admin-ui-guide/).
 
 Run the trigger on the following events: `HTTP_REQUEST` and `HTTP_RESPONSE`
 

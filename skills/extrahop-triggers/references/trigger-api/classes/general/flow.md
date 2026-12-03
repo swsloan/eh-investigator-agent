@@ -96,7 +96,7 @@
   ],
   "section": "general-purpose-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -733,7 +733,7 @@ if the packet capture fails to start.
 - **maxDurationMSec: Number**: The maximum duration of the packet capture, expressed in milliseconds.
 - **maxPackets: Number**: The total maximum number of packets. The maximum value might be exceeded if the
 
-[trigger load](https://docs.extrahop.com/26.2/system-health-overview/#trigger-load)
+[trigger load](https://docs.extrahop.com/26.4/system-health-overview/#trigger-load)
 
 is heavy.
 - **maxPacketsLookback: Number**: The maximum number of packets from the lookback buffer. The lookback buffer refers to packets captured before the call to
@@ -761,24 +761,42 @@ if (HTTP.uri.indexOf("www.facebook.com") !== -1) {
 | Note: | The `Flow.captureStart()` function call requires that you have a license for precision packet capture. You can specify the number of bytes per packet (snaplen) you want to capture when configuring the trigger in the ExtraHop system. This option is available only on some events. See [Advanced trigger options](#advanced-trigger-options) for more information. On ExtraHop Performance systems, captured files are available in the Administration settings. On RevealX systems, captured files are available from the Packets page in the ExtraHop system. On ExtraHop Performance systems, if the precision packet capture disk is full, no new captures are recorded until the user deletes the files manually. On Reveal systems, older packet captures are deleted when the precision packet capture disk becomes full to enable the system to continue recording new packet captures. The maximum file name string length is 256 characters. If the name exceeds 256 characters, it will be truncated and a warning message will be visible in the debug log, but the trigger will continue to execute. The capture file size is the whichever maximum is reached first between the `maxPackets` and `maxBytes` options. The size of the capture lookback buffer is whichever maximum is reached first between the `maxPacketsLookback` and `maxBytesLookback` options. Each passed `max*` parameter will capture up to the next packet boundary. If the packet capture was already started on the current flow, `Flow.captureStart()` calls result in a warning visible in the debug log, but the trigger will continue to run. There is a maximum of 128 concurrent packet captures in the system. If that limit is reached, subsequent calls to `Flow.captureStart()` will generate a warning visible in the debug log, but the trigger will continue to execute. |
 | --- | --- |
 - **captureStop(): Boolean**: Stops a packet capture that is in progress on the current flow.
-- **commitRecord1(): void**: Sends a record to the configured recordstore that represents data sent from
+- **commitRecord1(): void**: Commits a record to the configured recordstore. The record represents data sent from
 
 `device1`
 
-in a single direction on the flow.
+in a single direction on the flow. Only one record is committed per trigger event, even if the
 
-You can call this method only on `FLOW_RECORD` events, and each unique record is committed only once for built-in records.
+`commitRecord1()`
 
-To view the properties committed to the record object, see the `record` property below.
-- **commitRecord2(): void**: Sends a record to the configured recordstore that represents data sent from
+method is called multiple times for the same event.
+
+If this method is called without a parameter, the record contains the built-in record properties for the `Flow` class, which you can see below in the `record` property description
+
+If this method is called with a parameter, the record contains the specified custom record fields in addition to the built-in fields. You specify custom record fields as key-value pairs in the extensions object. The key is the name of the custom record field and the value is the value of the field. For more information, see [Add a custom field to a built-in record type](https://docs.extrahop.com/26.4/add-custom-field-to-records).
+
+| Note: | Ensure that custom record field names do not duplicate the names of built-in record fields. Custom record fields with duplicate names are ignored. |
+| --- | --- |
+
+Call this method only on `FLOW_RECORD` events; otherwise, an error will occur.
+- **commitRecord2(): void**: Commits a record to the configured recordstore. The record represents data sent from
 
 `device2`
 
-in a single direction on the flow.
+in a single direction on the flow. Only one record is committed per trigger event, even if the
 
-You can call this method only on `FLOW_RECORD` events, and each unique record is committed only once for built-in records.
+`commitRecord2()`
 
-To view the properties committed to the record object, see the `record` property below.
+method is called multiple times for the same event.
+
+If this method is called without a parameter, the record contains the built-in record properties for the `Flow` class, which you can see below in the `record` property description
+
+If this method is called with a parameter, the record contains the specified custom record fields in addition to the built-in fields. You specify custom record fields as key-value pairs in the extensions object. The key is the name of the custom record field and the value is the value of the field. For more information, see [Add a custom field to a built-in record type](https://docs.extrahop.com/26.4/add-custom-field-to-records).
+
+| Note: | Ensure that custom record field names do not duplicate the names of built-in record fields. Custom record fields with duplicate names are ignored. |
+| --- | --- |
+
+Call this method only on `FLOW_RECORD` events; otherwise, an error will occur.
 - **findCustomDevice(deviceID: String): Device**: Returns a single
 
 [Device](#device)

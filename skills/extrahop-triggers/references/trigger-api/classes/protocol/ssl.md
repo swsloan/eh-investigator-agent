@@ -143,7 +143,7 @@
   ],
   "section": "protocol-and-network-data-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -153,9 +153,9 @@ The `SSL` class enables you to store metrics and access properties on `SSL_OPEN`
 
 #### Events
 
-- **SSL_ALERT**: Runs when an TLS alert record is exchanged.
+- **SSL_ALERT**: Runs when a TLS alert record is exchanged.
 - **SSL_CLOSE**: Runs when the TLS connection is shut down.
-- **SSL_HEARTBEAT**: Runs when an TLS heartbeat record is exchanged.
+- **SSL_HEARTBEAT**: Runs when a TLS heartbeat record is exchanged.
 - **SSL_OPEN**: Runs when the TLS connection is first established.
 - **SSL_PAYLOAD**: Runs when the decrypted TLS payload matches the criteria configured in the associated trigger.
 
@@ -169,53 +169,34 @@ Depending on the flow, the payload can be found in the following properties:
 - `Flow.receiver.payload`
 
 Additional payload options are available when you create a trigger that runs on this event. See [Advanced trigger options](#advanced-trigger-options) for more information.
-- **SSL_RECORD**: Runs when an TLS record is exchanged.
+- **SSL_RECORD**: Runs when a TLS record is exchanged.
 - **SSL_RENEGOTIATE**: Runs on TLS renegotiation.
 
 #### Methods
 
-- **addApplication(name: String): void**: Associates an TLS session with the named application to collect TLS metric data about the session. For example, you might call
+- **addApplication(name: String): void**: Associates a TLS session with the named application to collect TLS metric data about the session. For example, you might call
 
 `SSL.addApplication()`
 
 to associate TLS certificate data in an application.
 
-After an TLS session is associated with an application, that pairing is permanent for the lifetime of the session.
+After a TLS session is associated with an application, that pairing is permanent for the lifetime of the session.
 
 Call only on `SSL_OPEN` events; otherwise, an error will occur.
-- **commitRecord(): void**: Sends a record to the configured recordstore only on
+- **commitRecord(): void**: Commits a record to the configured recordstore. Only one record is committed per trigger event, even if the
 
-`SSL_ALERT`
+`commitRecord()`
 
-,
+method is called multiple times for the same event.
 
-`SSL_CLOSE`
+If this method is called without a parameter, the record contains the built-in record properties for the `SSL` class, which you can see below in the `record` property description
 
-,
+If this method is called with a parameter, the record contains the specified custom record fields in addition to the built-in fields. You specify custom record fields as key-value pairs in the extensions object. The key is the name of the custom record field and the value is the value of the field. For more information, see [Add a custom field to a built-in record type](https://docs.extrahop.com/26.4/add-custom-field-to-records).
 
-`SSL_HEARTBEAT`
+| Note: | Ensure that custom record field names do not duplicate the names of built-in record fields. Custom record fields with duplicate names are ignored. |
+| --- | --- |
 
-,
-
-`SSL_OPEN`
-
-, or
-
-`SSL_RENEGOTIATE`
-
-events. Record commits on
-
-`SSL_PAYLOAD`
-
-and
-
-`SSL_RECORD`
-
-events are not supported.
-
-To view the default properties committed to the record object, see the `record` property below.
-
-For built-in records, each unique record is committed only once, even if the `commitRecord()` method is called multiple times for the same unique record.
+Call this method only on `SSL_ALERT`, `SSL_CLOSE`, `SSL_HEARTBEAT`, `SSL_OPEN`, or `SSL_RENEGOTIATE` events; otherwise, an error will occur.
 - **getClientExtensionData(extension_name | extension_id): Buffer | Null**: Returns the data for the specified extension if the extension was passed as part of the
 
 `Hello`
@@ -667,7 +648,7 @@ Access only on `SSL_OPEN`, `SSL_ALERT`, or `SSL_RENEGOTIATE` events; otherwise, 
 | --- | --- |
 - **name: String**: The name of the TLS client extension, if known. Otherwise, the value indicates that the extension is unknown. See the table of known TLS extensions in the
 
-[Methods section](#methods-273)
+[Methods section](#methods-277)
 
 .
 
@@ -837,13 +818,13 @@ Access only on `SSL_OPEN` or `SSL_RENEGOTIATE` events; otherwise, an error will 
 `PQC-ECDHE-Kyber-768-X25519`
 
 ).
-- **privateKeyId: String | Null**: The string ID associated with the private key if the ExtraHop system is decrypting TLS traffic. The value is
+- **privateKeyId: String | Null**: The OpenSSL subject name hash for the TLS certificate for the ExtraHop system. The value is null if the ExtraHop system is not decrypting SSL traffic.
 
-`null`
+To view the hash, run the following command on a Linux machine, and replace YOUR_CERT with the path of the certificate.
 
-if the ExtraHop system is not decrypting SSL traffic.
-
-To find the private key ID in the Administration settings, click Capture from the System Configuration section, click SSL Decryption, and then click a certificate. The pop-up window displays all identifiers for the certificate.
+```javascript
+openssl x509 -in YOUR_CERT -noout -subject_hash
+```
 - **record: Object**: The record object that can be sent to the configured recordstore through a call to
 
 `SSL.commitRecord()`
@@ -958,7 +939,7 @@ Access only on `SSL_RECORD` or `SSL_CLOSE` events; otherwise, an error will occu
 | --- | --- |
 - **name: String**: The name of the TLS server extension, if known. Otherwise, the value indicates that the extension is unknown. See the table of known TLS extensions in the
 
-[Methods section](#methods-273)
+[Methods section](#methods-277)
 
 .
 

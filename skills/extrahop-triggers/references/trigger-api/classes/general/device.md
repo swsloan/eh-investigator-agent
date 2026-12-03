@@ -58,12 +58,13 @@
     "ipaddrs: Array",
     "isGateway: Boolean",
     "isL3: Boolean",
+    "lldpName: String",
     "netbiosName: String",
     "vlanId: Number"
   ],
   "section": "general-purpose-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -108,7 +109,7 @@ settings is set to
 
 in the
 
-[running configuration file](https://docs.extrahop.com/26.2/eh-admin-ui-guide/#running-config)
+[running configuration file](https://docs.extrahop.com/26.4/eh-admin-ui-guide/#running-config)
 
 .
 - **lookupByMAC(addr: String, vlan: Number): Device**: Returns the L2 device that matches the specified MAC address and VLAN ID. Returns
@@ -132,7 +133,7 @@ settings is set to
 
 in the
 
-[running configuration file](https://docs.extrahop.com/26.2/eh-admin-ui-guide/#running-config)
+[running configuration file](https://docs.extrahop.com/26.4/eh-admin-ui-guide/#running-config)
 
 .
 - **toString(): String**: Returns the Device object as a string in the following format:
@@ -486,8 +487,9 @@ L3
 
 child device.
 
-| Important: | If you have not enabled the ExtraHop system to [discover devices by IP address](https://docs.extrahop.com/26.2/discover-by-ip), the isL3 property is always set to False because the system does not make a distinction between L3 child and L2 parent devices. |
+| Important: | If you have not enabled the ExtraHop system to [discover devices by IP address](https://docs.extrahop.com/26.4/discover-by-ip), the isL3 property is always set to False because the system does not make a distinction between L3 child and L2 parent devices. |
 | --- | --- |
+- **lldpName: String**: The LLDP name associated with the device, if present.
 - **netbiosName: String**: The NetBIOS name associated with the device, if present.
 - **vlanId: Number**: The VLAN ID for the device.
 
