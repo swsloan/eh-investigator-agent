@@ -21,7 +21,7 @@
   "properties": [],
   "section": "open-data-stream-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -29,7 +29,7 @@
 
 The `Remote.Kafka` class enables you to submit message data to a Kafka server through a Kafka open data stream (ODS).
 
-You must first configure a Kafka ODS target from the Administration settings, which requires system and access administration privileges. For configuration information, see the [Open Data Streams](https://docs.extrahop.com/26.2/open-data-streams) section in the [Sensor Administration Guide](https://docs.extrahop.com/26.2/eh-admin-ui-guide).
+You must first configure a Kafka ODS target from the Administration settings, which requires system and access administration privileges. For configuration information, see the [Open Data Streams](https://docs.extrahop.com/26.4/open-data-streams) section in the [Sensor Administration Guide](https://docs.extrahop.com/26.4/eh-admin-ui-guide).
 
 #### Methods
 

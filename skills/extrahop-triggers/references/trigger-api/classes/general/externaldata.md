@@ -15,7 +15,7 @@
   ],
   "section": "general-purpose-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -27,7 +27,7 @@ The `ExternalData` class enables you to retrieve data sent from external sources
 
 - **EXTERNAL_DATA**: Runs every time data is sent to the ExtraHop system through the
 
-[POST triggers/externaldata](https://docs.extrahop.com/26.2/rx360-rest-api/#trigger)
+[POST triggers/externaldata](https://docs.extrahop.com/26.4/rest-api-guide/#trigger)
 
 operation.
 

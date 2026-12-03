@@ -40,7 +40,7 @@
   ],
   "section": "protocol-and-network-data-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -55,19 +55,20 @@ Apache JServ Protocol (AJP) proxies inbound requests from a web server to an app
 
 #### Methods
 
-- **commitRecord(): Void**: Sends a record to the configured recordstore on an
+- **commitRecord(): Void**: Commits a record to the configured recordstore. Only one record is committed per trigger event, even if the
 
-`AJP_RESPONSE`
+`commitRecord()`
 
-event. Record commits on
+method is called multiple times for the same event.
 
-`AJP_REQUEST`
+If this method is called without a parameter, the record contains the built-in record properties for the `AJP` class, which you can see below in the `record` property description
 
-events are not supported.
+If this method is called with a parameter, the record contains the specified custom record fields in addition to the built-in fields. You specify custom record fields as key-value pairs in the extensions object. The key is the name of the custom record field and the value is the value of the field. For more information, see [Add a custom field to a built-in record type](https://docs.extrahop.com/26.4/add-custom-field-to-records).
 
-To view the default properties committed to the record object, see the `record` property below.
+| Note: | Ensure that custom record field names do not duplicate the names of built-in record fields. Custom record fields with duplicate names are ignored. |
+| --- | --- |
 
-For built-in records, each unique record is committed only once, even if the `commitRecord()` method is called multiple times for the same unique record.
+Call this method only on `AJP_RESPONSE` events; otherwise, an error will occur.
 - **findHeaders(name: String): Array**: Accesses AJP header values and returns an array of header objects (with name and value properties) where the names match the prefix of the specified string. Accesses request headers on
 
 `AJP_REQUEST`

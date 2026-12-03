@@ -25,6 +25,7 @@
 - [LDAP](ldap.md)
 - [LLDP](lldp.md)
 - [LLMNR](llmnr.md)
+- [MCP](mcp.md)
 - [Memcache](memcache.md)
 - [Modbus](modbus.md)
 - [MongoDB](mongodb.md)

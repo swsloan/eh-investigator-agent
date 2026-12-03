@@ -478,7 +478,7 @@
           "findHeaders(name: String): Array",
           "parseQuery(String): Object"
         ],
-        "property_count": 69
+        "property_count": 70
       }
     ],
     "HTTP_RESPONSE": [
@@ -491,7 +491,7 @@
           "findHeaders(name: String): Array",
           "parseQuery(String): Object"
         ],
-        "property_count": 69
+        "property_count": 70
       }
     ],
     "IBMMQ_REQUEST": [
@@ -621,7 +621,7 @@
         "path": "classes/protocol/lldp.md",
         "section": "protocol-and-network-data-classes",
         "methods": [],
-        "property_count": 13
+        "property_count": 14
       }
     ],
     "LLMNR_REQUEST": [
@@ -644,6 +644,39 @@
           "commitRecord(): void"
         ],
         "property_count": 19
+      }
+    ],
+    "MCP_NOTIFICATION": [
+      {
+        "class": "MCP",
+        "path": "classes/protocol/mcp.md",
+        "section": "protocol-and-network-data-classes",
+        "methods": [
+          "commitRecord(): void"
+        ],
+        "property_count": 18
+      }
+    ],
+    "MCP_REQUEST": [
+      {
+        "class": "MCP",
+        "path": "classes/protocol/mcp.md",
+        "section": "protocol-and-network-data-classes",
+        "methods": [
+          "commitRecord(): void"
+        ],
+        "property_count": 18
+      }
+    ],
+    "MCP_RESPONSE": [
+      {
+        "class": "MCP",
+        "path": "classes/protocol/mcp.md",
+        "section": "protocol-and-network-data-classes",
+        "methods": [
+          "commitRecord(): void"
+        ],
+        "property_count": 18
       }
     ],
     "MEMCACHE_REQUEST": [
@@ -1242,7 +1275,7 @@
         "methods": [
           "commitRecord(): void"
         ],
-        "property_count": 46
+        "property_count": 48
       }
     ],
     "SSH_OPEN": [
@@ -1253,7 +1286,7 @@
         "methods": [
           "commitRecord(): void"
         ],
-        "property_count": 46
+        "property_count": 48
       }
     ],
     "SSH_TICK": [
@@ -1264,7 +1297,7 @@
         "methods": [
           "commitRecord(): void"
         ],
-        "property_count": 46
+        "property_count": 48
       }
     ],
     "SSL_ALERT": [

@@ -23,7 +23,7 @@
   ],
   "section": "protocol-and-network-data-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -48,21 +48,42 @@ event runs on these messages. These messages include requests sent from a server
 
 #### Methods
 
-- **commitRecord(): void**: Sends a record to the configured recordstore on an
+- **commitRecord(): void**: Commits a record to the configured recordstore. If the
+
+`commitRecord()`
+
+method is called on an
 
 `SNMP_REQUEST`
 
-,
+event, the record is not created until the
 
 `SNMP_RESPONSE`
 
-, or
+event runs. If the
 
-`SNMP_MESSAGE`
+`commitRecord()`
 
-event. To view the default properties committed to the record object, see the record property below.
+method is called on both the
 
-If the `commitRecord()` method is called on an `SNMP_REQUEST` event, the record is not created until the `SNMP_RESPONSE` event runs. If the `commitRecord()` method is called on both the `SNMP_REQUEST` and the corresponding `SNMP_RESPONSE`, only one record is created for request and response, even if the `commitRecord()` method is called multiple times on the same trigger events.
+`SNMP_REQUEST`
+
+and the corresponding
+
+`SNMP_RESPONSE`
+
+, only one record is created for request and response, even if the
+
+`commitRecord()`
+
+method is called multiple times on the same trigger events.
+
+If this method is called without a parameter, the record contains the built-in record properties for the `SNMP` class, which you can see below in the `record` property description
+
+If this method is called with a parameter, the record contains the specified custom record fields in addition to the built-in fields. You specify custom record fields as key-value pairs in the extensions object. The key is the name of the custom record field and the value is the value of the field. For more information, see [Add a custom field to a built-in record type](https://docs.extrahop.com/26.4/add-custom-field-to-records).
+
+| Note: | Ensure that custom record field names do not duplicate the names of built-in record fields. Custom record fields with duplicate names are ignored. |
+| --- | --- |
 
 #### Properties
 

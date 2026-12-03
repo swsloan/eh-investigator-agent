@@ -5,9 +5,9 @@ Agent-friendly reference generated from the current ExtraHop Trigger API documen
 ## Source
 
 - URL: https://docs.extrahop.com/current/extrahop-trigger-api/
-- Documentation version: 26.2
-- Last modified: Tue, 07 Jul 2026 09:23:14 GMT
-- Generated at: 2026-07-09T13:09:52.257725+00:00
+- Documentation version: 26.4
+- Last modified: Tue, 27 Oct 2026 19:58:03 GMT
+- Generated at: 2026-11-01T17:52:24.161025+00:00
 
 ## How to Search
 
@@ -71,6 +71,7 @@ Agent-friendly reference generated from the current ExtraHop Trigger API documen
 - [LDAP](classes/protocol/ldap.md)
 - [LLDP](classes/protocol/lldp.md)
 - [LLMNR](classes/protocol/llmnr.md)
+- [MCP](classes/protocol/mcp.md)
 - [Memcache](classes/protocol/memcache.md)
 - [Modbus](classes/protocol/modbus.md)
 - [MongoDB](classes/protocol/mongodb.md)

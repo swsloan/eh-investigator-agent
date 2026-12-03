@@ -28,7 +28,7 @@
   ],
   "section": "general-purpose-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -63,7 +63,7 @@ The `SESSION_EXPIRE` event is not associated with any particular flow, so trigge
 | --- | --- |
 - **TIMER_30SEC**: Runs exactly every 30 seconds. This event enables you to perform periodic processing, such as regularly accessing session table entries added through the
 
-[Open Data Context API](https://docs.extrahop.com/26.2/import-external-data-odcapi)
+[Open Data Context API](https://docs.extrahop.com/26.4/import-external-data-odcapi)
 
 .
 

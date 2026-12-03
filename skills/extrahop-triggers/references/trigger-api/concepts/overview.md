@@ -5,7 +5,7 @@
   "name": "Overview",
   "section": "overview",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 

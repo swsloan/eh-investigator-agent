@@ -37,7 +37,7 @@
   ],
   "section": "general-purpose-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -45,14 +45,14 @@
 
 The `Detection` class enables you to retrieve information about detections on the ExtraHop system.
 
-| Note: | Machine learning detections require a [connection to ExtraHop Cloud Services](https://docs.extrahop.com/26.2/eh-cloud-services/#connect-to-extrahop-cloud-services). |
+| Note: | Machine learning detections require a [connection to ExtraHop Cloud Services](https://docs.extrahop.com/26.4/eh-cloud-services/#connect-to-extrahop-cloud-services). |
 | --- | --- |
 
 #### Events
 
 - **DETECTION_UPDATE**: Runs when a detection is created or updated on the ExtraHop system.
 
-| Tip: | Instead of writing a trigger to export detection data, we recommend that you [create a detection notification rule](https://docs.extrahop.com/26.2/detections-create-notification-rule). You can configure these rules to send JSON payloads with a webhook and avoid the complexity of writing a trigger. |
+| Tip: | Instead of writing a trigger to export detection data, we recommend that you [create a detection notification rule](https://docs.extrahop.com/26.4/detections-create-notification-rule). You can configure these rules to send JSON payloads with a webhook and avoid the complexity of writing a trigger. |
 | --- | --- |
 
 | Important: | This event runs for all detections, regardless of the module access granted to the user who creates the trigger. For example, triggers created by users with NPM module access run on `DETECTION_UPDATE` events for both security and performance detections. |

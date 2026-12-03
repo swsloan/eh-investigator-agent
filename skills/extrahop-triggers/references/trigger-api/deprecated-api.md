@@ -5,7 +5,7 @@
   "name": "Deprecated API elements",
   "section": "deprecated-api-elements",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -32,7 +32,7 @@ If your trigger script contains a deprecated element, the syntax validator in th
 
 | Function | Property | Replacement | Version |
 | --- | --- | --- | --- |
-| `commitDetection()` | `categories` | You can [specify detection categories in the Detection Catalog](https://docs.extrahop.com/26.2/create-custom-detection/#create-a-custom-detection-type). | 9.3 |
+| `commitDetection()` | `categories` | You can [specify detection categories in the Detection Catalog](https://docs.extrahop.com/26.4/create-custom-detection/#create-a-custom-detection-type). | 9.3 |
 
 ### Deprecated events
 

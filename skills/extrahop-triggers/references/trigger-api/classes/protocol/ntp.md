@@ -33,7 +33,7 @@
   ],
   "section": "protocol-and-network-data-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -47,17 +47,18 @@ The Network Time Protocol (NTP) class enables you to store metrics and access pr
 
 #### Methods
 
-- **commitRecord(): void**: Sends a record to the configured recordstore on an
+- **commitRecord(): void**: Commits a record to the configured recordstore. Only one record is committed per trigger event, even if the
 
-`NTP_MESSAGE`
+`commitRecord()`
 
-event. To view the default properties committed to the record object, see the
+method is called multiple times for the same event.
 
-`record`
+If this method is called without a parameter, the record contains the built-in record properties for the `NTP` class, which you can see below in the `record` property description
 
-property below.
+If this method is called with a parameter, the record contains the specified custom record fields in addition to the built-in fields. You specify custom record fields as key-value pairs in the extensions object. The key is the name of the custom record field and the value is the value of the field. For more information, see [Add a custom field to a built-in record type](https://docs.extrahop.com/26.4/add-custom-field-to-records).
 
-For built-in records, each unique record is committed only once, even if the `commitRecord()` method is called multiple times for the same unique record.
+| Note: | Ensure that custom record field names do not duplicate the names of built-in record fields. Custom record fields with duplicate names are ignored. |
+| --- | --- |
 
 #### Properties
 
@@ -128,7 +129,7 @@ The default record object can contain the following properties:
 - `transmitTimestamp`
 - `version`
 - `vlan`
-- **referenceId: Number**: The numerical ID of the server or reference clock.
+- **referenceId: Number**: The numeric ID of the server or reference clock.
 - **referenceIdCode: String | Null**: The string ID of the server or reference clock.
 - **referenceTimestamp: Number**: The last time the system clock was set or corrected, expressed in fractional seconds since the NTP epoch.
 - **rootDelay: Number**: The round-trip time delay to the reference clock, expressed in seconds.

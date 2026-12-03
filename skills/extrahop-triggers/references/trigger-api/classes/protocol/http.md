@@ -22,6 +22,7 @@
   "name": "HTTP",
   "properties": [
     "age: Number",
+    "clientPrincipalName: String | Null",
     "contentType: String",
     "cookies: Array",
     "encryptionProtocol: String",
@@ -93,7 +94,7 @@
   ],
   "section": "protocol-and-network-data-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -110,21 +111,42 @@ Additional payload options are available when you create a trigger that runs on 
 
 #### Methods
 
-- **commitRecord(): void**: Sends a record to the configured recordstore on an
+- **commitRecord(): void**: Commits a record to the configured recordstore. If the
+
+`commitRecord()`
+
+method is called on an
 
 `HTTP_REQUEST`
 
-or
+event, the record is not created until the
 
 `HTTP_RESPONSE`
 
-event. To view the default properties committed to the record object, see the
+event runs. If the
 
-`record`
+`commitRecord()`
 
-property below.
+method is called on both the
 
-If the `commitRecord()` method is called on an `HTTP_REQUEST` event, the record is not created until the `HTTP_RESPONSE` event runs. If the `commitRecord()` method is called on both the `HTTP_REQUEST` and the corresponding `HTTP_RESPONSE`, only one record is created for request and response, even if the `commitRecord()` method is called multiple times on the same trigger events.
+`HTTP_REQUEST`
+
+and the corresponding
+
+`HTTP_RESPONSE`
+
+, only one record is created for request and response, even if the
+
+`commitRecord()`
+
+method is called multiple times on the same trigger events.
+
+If this method is called without a parameter, the record contains the built-in record properties for the `HTTP` class, which you can see below in the `record` property description
+
+If this method is called with a parameter, the record contains the specified custom record fields in addition to the built-in fields. You specify custom record fields as key-value pairs in the extensions object. The key is the name of the custom record field and the value is the value of the field. For more information, see [Add a custom field to a built-in record type](https://docs.extrahop.com/26.4/add-custom-field-to-records).
+
+| Note: | Ensure that custom record field names do not duplicate the names of built-in record fields. Custom record fields with duplicate names are ignored. |
+| --- | --- |
 
 - **findHeaders(name: String): Array**: Enables access to HTTP header values and returns an array of header objects (with name and value properties) where the names match the prefix of the string value. See
 
@@ -156,6 +178,7 @@ events, the time from the first byte of the request until the last seen byte of 
 `NaN`
 
 on expired requests and responses, or if the timing is invalid.
+- **clientPrincipalName: String | Null**: The username that the client specified for Kerberos or NTLM authentication. If the client did not attempt to authenticate with Kerberos or NTLM, the value is null.
 - **contentType: String**: The value of the content-type HTTP header.
 - **cookies: Array**: An array of objects that represents cookies and contains properties such as "domain" and "expires." The properties correspond to the attributes of each cookie as shown in the following example:
 

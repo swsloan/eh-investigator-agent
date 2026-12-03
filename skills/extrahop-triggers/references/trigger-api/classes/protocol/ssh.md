@@ -14,6 +14,8 @@
   ],
   "name": "SSH",
   "properties": [
+    "authFailures: Number",
+    "authSuccesses: Number",
     "clientBytes: Number",
     "clientCipherAlgorithm: String",
     "clientCompressionAlgorithm: String",
@@ -63,7 +65,7 @@
   ],
   "section": "protocol-and-network-data-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -94,26 +96,43 @@ If a connection closes before `SSH_OPEN` runs, `SSH_OPEN`, `SSH_TICK`, and `SSH_
 
 #### Methods
 
-- **commitRecord(): void**: Sends a record to the configured recordstore on either an
+- **commitRecord(): void**: Commits a record to the configured recordstore. Only one record is committed per trigger event, even if the
 
-`SSH_OPEN`
+`commitRecord()`
 
-,
+method is called multiple times for the same event.
 
-`SSH_CLOSE`
+If this method is called without a parameter, the record contains the built-in record properties for the `SSH` class, which you can see below in the `record` property description
 
-, or
+If this method is called with a parameter, the record contains the specified custom record fields in addition to the built-in fields. You specify custom record fields as key-value pairs in the extensions object. The key is the name of the custom record field and the value is the value of the field. For more information, see [Add a custom field to a built-in record type](https://docs.extrahop.com/26.4/add-custom-field-to-records).
 
-`SSH_TICK`
-
-event.
-
-The event determines which properties are committed to the record object. To view the properties committed for each event, see the `record` property below.
-
-For built-in records, each unique record is committed only once, even if `SSH.commitRecord` is called multiple times for the same unique record.
+| Note: | Ensure that custom record field names do not duplicate the names of built-in record fields. Custom record fields with duplicate names are ignored. |
+| --- | --- |
 
 #### Properties
 
+- **authFailures: Number**: The number of times that SSH authentication failed for the connection. For
+
+`SSH_TICK`
+
+events, this represents the cumulative total number of failures at the time that the event ran. For
+
+`SSH_CLOSE`
+
+events, this represents the final total number for the closed session.
+
+Access only on `SSH_TICK` or `SSH_CLOSE` events; otherwise, an error will occur.
+- **authSuccesses: Number**: The number of times that SSH authentication succeeded for the connection. For
+
+`SSH_TICK`
+
+events, this represents the cumulative total number of successes at the time that the event ran. For
+
+`SSH_CLOSE`
+
+events, this represents the final total number for the closed session.
+
+Access only on `SSH_TICK` or `SSH_CLOSE` events; otherwise, an error will occur.
 - **clientBytes: Number**: The total number of bytes sent by the
 
 client

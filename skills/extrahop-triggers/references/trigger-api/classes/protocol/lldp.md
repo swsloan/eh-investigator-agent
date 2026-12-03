@@ -22,11 +22,12 @@
     "portId: Buffer",
     "portIdSubtype: Number",
     "source: Device",
+    "systemName: String",
     "ttl: Number"
   ],
   "section": "protocol-and-network-data-classes",
   "source_url": "https://docs.extrahop.com/current/extrahop-trigger-api/",
-  "source_version": "26.2"
+  "source_version": "26.4"
 }
 ---
 
@@ -41,7 +42,7 @@ The LLDP class enables you to access properties on `LLDP_FRAME` events.
 #### Properties
 
 - **chassisId: Buffer**: The chassis ID, obtained from the chassisId data field, or type-length-value (TLV).
-- **chassisIdSubtype: Number**: The chassis ID subtype, obtained from the chassisID TLV.
+- **chassisIdSubtype: Number**: The chassis ID subtype, obtained from the Chassis ID TLV.
 - **destination: String**: The destination MAC address. The destination MAC address. The most common destinations are
 
 `01-80-C2-00-00-00`
@@ -62,7 +63,8 @@ and
 - **oui: Number**: The organizationally unique identifier for organizationally specific TLVs.
 - **type: Number**: The type of TLV.
 - **value: String**: The value of the TLV.
-- **portId: Buffer**: The port ID, obtained from the portId TLV.
-- **portIdSubtype: Number**: The port ID subtype, obtained from the portId TLV.
+- **portId: Buffer**: The port ID, obtained from the Port ID TLV.
+- **portIdSubtype: Number**: The port ID subtype, obtained from the Port ID TLV.
 - **source: Device**: The device sending the LLDP frame.
+- **systemName: String**: The system name of the device sending the LLDP frame, obtained from the system name TLV.
 - **ttl: Number**: The time to live, expressed in seconds. This is the length of time during which the information in this frame is valid, starting with when the information is received.
