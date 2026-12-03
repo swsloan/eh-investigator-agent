@@ -84,6 +84,12 @@ before you spend depth, and it makes "did you frame before digging?" checkable.
 
 Rules:
 - **Most benign alerts should close at Tier 1** without ever touching a record.
+  The exception is a verdict that calls a specific protocol interaction
+  authorized, expected, or routine: that claim needs the interaction's outcome,
+  its own principal, and its operation sequence
+  (`../extrahop-triage/references/investigation-workflow.md` Step 5), which
+  only records supply.
+  That is the deciding question for Tier 2, not a reason to go further.
 - **Never skip a rung to save thinking.** If you reach for records or packets,
   the ledger must say what metrics/records left unanswered.
 - **Packets are never used to triage or score** — only to remove the last doubt
