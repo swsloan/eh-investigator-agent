@@ -8,26 +8,47 @@ Run steps sequentially and let each result determine the next query. Stop when
 a downstream cause is supported, when three relevant sequential checks are
 clean, or when the next deciding evidence is clearly out of band. Preserve the
 upstream user-impact finding even when the recommended remediation targets a
-downstream tier.
+downstream tier. Prefer finalizing a verdict over endless exploration: the user
+can ask follow-ups, and an answer that scopes its own limits beats an
+unfinished one. Add the playbook to the investigation plan as one item when it
+starts, and `pivot` when it promotes a downstream device.
+
+Thresholds and breakdown names are in `domain-knowledge.md`. Records through
+`./excli-interface` are filter-only and capped at a 7-day window; pull them
+with an explicit `limit` and count client-side (`methodology.md`, *When to use
+records*).
 
 ## HTTP 5xx or HTTP Latency
 
 Starting signal: actionable HTTP 5xx rate > 1%, elevated HTTP latency, or a
 volume anomaly on a web/app tier.
 
-1. Check `http_server:tprocess` p50/p95 on the same web server or fleet.
+1. Check `http_server:tprocess` p50/p95 on the same web server or fleet, with
+   baseline.
 2. Compare the onset of processing latency and 5xx errors. Latency that rises
-   first supports saturation or a slow dependency; fast 5xx with normal latency
-   leans toward deploy, configuration, or a dependency failing quickly.
-3. Compare same-role peers. Single-server means host/app fault; whole tier means
-   load balancer, shared dependency, deploy, or external load event.
-4. Check backend database latency for significant peers discovered from metrics
-   or topology.
-5. Check outbound API/TLS/HTTP client latency from the web server.
-6. Check TCP transport to specific backends: RTO, retransmission, zero-window,
-   and setup time.
-7. If downstream cause is confirmed, keep the upstream user-impact verdict but
-   target recommendations at the downstream device or tier.
+   at or before the errors supports saturation or a slow dependency: continue
+   downstream. Fast 5xx with normal latency leans toward deploy, configuration,
+   or a dependency failing quickly: skip to step 7.
+3. If a cache sits in the path, check it **before** the database:
+   `redis_server:rsp_error` and its breakdown (`caching.md`). A cache rejecting
+   writes or missing wholesale presents nominal latency while driving app
+   errors and pushing load onto the DB.
+4. Check backend database latency (`db_server:tprocess` p50/p95 with baseline)
+   for significant peers discovered from keyed `_detail` metrics or topology.
+   DB p95 that rose at or before HTTP onset points to the DB: run **Database
+   Latency** on it.
+5. Check outbound dependency latency from the web server: `http_client:tprocess`
+   and TLS handshake time toward APIs or internal services.
+6. Check TCP transport to specific backends: `tcp:rto_out` to each significant
+   peer (RTO, retransmission, setup time), plus `tcp:zwnd_in` on the web server
+   (high zero-window there means its receive buffers are saturating: CPU or
+   memory pressure on the web server).
+7. Compare same-role peers. This server alone means a server-level fault
+   (application logs, recent deploys); the whole tier means load balancer,
+   shared dependency, deploy, or external load event.
+8. If downstream cause is confirmed, keep the upstream user-impact verdict but
+   target recommendations at the downstream device or tier. If none is found,
+   the web tier is the originating fault.
 
 ## Active Directory / Domain Controller Health
 
@@ -47,7 +68,13 @@ lockouts, or auth latency on a domain controller.
    - `invalidCredentials` often means stale application service-account config;
    - `unavailable` or `busy` suggests DC overload;
    - `operationsError` can point to NTDS or replication issues.
-5. Check TCP to replication partners and DNS health on the same DC.
+5. Check `tcp:rto_out` from the DC to replication partners and `dns_server`
+   on the same DC (DCs almost always serve DNS). High RTO to partners means a
+   replication network issue, likely cascading; DNS also degraded on the same
+   DC means DC-wide infrastructure (storage, NIC, virtualization host).
+
+Consolidate Kerberos and LDAP on one DC into one AD-services finding at the
+higher severity, weighted as primary. Do not double-count.
 
 ## Database Latency
 
@@ -72,7 +99,15 @@ conclusion and recommend DBA, storage, locking, plan, and host-resource checks.
 Starting signal: retransmission, RTO, multi-RTO, zero-window, or setup-time
 degradation.
 
-1. Rule out sensor artifact with `tcp:unidirectional_flows`.
+These are device-scope stats; capture scope has none of them
+(`domain-knowledge.md`, *Capture-Level Categories*), so sum the segment's
+devices rather than querying the capture.
+
+1. Rule out sensor artifact with `tcp:unidirectional_flows`. This is the most
+   common false positive for TCP findings: above 25% unidirectional, do not
+   issue Warning or Degraded; recommend investigating sensor deployment or SPAN
+   configuration. Where the check cannot run (device-group screening on a
+   console), say so and cap confidence.
 2. Localize direction: `rto_out` vs `rto_in`.
 3. Rank top devices or peers by RTO/retrans count with `total_by_object`.
 4. Decide concentrated vs distributed:
@@ -94,8 +129,10 @@ complaints.
 1. Check TCP transport first: RTO and zero-window on the file server.
 2. Break down read vs write volume with `bytes_read` and `bytes_write`.
 3. Compare same-role file servers if possible.
-4. Use records only after degradation is confirmed and the time window is narrow
-   enough. Look for slow transactions, concentrated clients, and operation type.
+4. Use `~cifs` records only after degradation is confirmed and the window is
+   within record retention (and at most 7 days). Look for slow transactions,
+   concentrated clients (large directory enumeration, AV scanning shares), and
+   operation type; spread across clients means server side.
 5. If TCP is clean and slowness is server-wide, recommend storage/host checks.
 
 ## DNS Degradation
@@ -107,12 +144,29 @@ volume drop.
    latency thresholds.
 2. For SERVFAIL on recursive/forwarding servers, check upstream resolver or
    internet connectivity from the DNS server.
-3. For authoritative DNS latency, check resource pressure and TCP symptoms on
-   the DNS server.
+3. For latency with normal errors: on a recursive server, check upstream RTT
+   (slow upstream means slow recursion, often transient routing or peering); on
+   an authoritative server, which should answer in single-digit ms, check
+   resource pressure (`tcp:zwnd_in`, CPU out of band) and TCP symptoms.
 4. Compare the DNS fleet:
    - one resolver degraded: local config, forwarder, or host issue;
    - whole fleet degraded: upstream, shared infrastructure, or client-side load.
 5. DNS Warning findings deserve follow-up because blast radius is often broad.
+
+## Cache Tier (Redis)
+
+Starting signal: actionable Redis errors, a cache in the path of an HTTP or
+database finding, or a hit-rate question.
+
+1. Confirm the decode (`caching.md`, *Confirm the decode*).
+2. Two-pass classification on `redis_server_detail:rsp_error`; read
+   `rsp_error_method` and `redis_server:method` alongside it.
+3. `OOM` on TTL-bearing writes: a configuration finding (eviction policy), not
+   capacity. Establish the TTL from `~redis_request` records.
+4. `READONLY` / `MASTERDOWN`: check for a failover around onset on the cache's
+   peers.
+5. If the cache emptied, extend the window past recovery: the database peak
+   often follows the cache fault.
 
 ## Silent Outage / Load Shift
 
