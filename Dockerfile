@@ -54,11 +54,18 @@ WORKDIR /app
 # stale base. Named rather than a blanket `apt-get upgrade` so the change stays
 # reviewable and the pin doctrine holds. Drop this once a node:26-slim ships the
 # fix; see docs/DEPENDENCY-MAINTENANCE.md.
+# libbrotli1 / python3-brotli are named for the same reason: the build that the
+# weasyprint closure pulls in (1.1.0-2+b7) carries CVE-2026-111497 (CRITICAL,
+# out-of-bounds write in the decoder), fixed in 1.1.0-2+deb13u1. The second
+# --only-upgrade runs after the install so it also catches packages the install
+# step itself brought in, not just ones already in the base.
 RUN echo "wireshark-common wireshark-common/install-setuid boolean false" | debconf-set-selections \
     && apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade perl-base \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
        ca-certificates curl tar tshark weasyprint python3-pip jq \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade \
+       libbrotli1 python3-brotli \
     && rm -rf /var/lib/apt/lists/*
 
 # Overlay the pinned current WeasyPrint over apt's native stack so CSS Grid renders
@@ -86,7 +93,21 @@ RUN pip3 install --break-system-packages --ignore-installed --no-cache-dir -r re
 # Pi installs cleanly with --ignore-scripts. Claude Code must run its
 # postinstall to fetch its platform-native binary, so install it separately
 # without --ignore-scripts.
+# Pi 0.80.10 pins cross-spawn to exactly 7.0.6 (CVE-2026-137199, CRITICAL), and
+# every 0.x release keeps that pin; only Pi 1.x moves to 7.1.2, which is a major
+# backend upgrade of its own. Until then, swap Pi's private copy for 7.1.2: same
+# dependency set (which, path-key, shebang-command), same API, fetched with
+# `npm pack` so the registry integrity is checked. `pi --version` proves the CLI
+# still loads. Drop this when the Pi pin moves to 1.x; see
+# docs/DEPENDENCY-MAINTENANCE.md.
 RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent@0.80.10 \
+    && PI_MODULES="$(npm root -g)/@earendil-works/pi-coding-agent/node_modules" \
+    && test "$(node -p "require('$PI_MODULES/cross-spawn/package.json').version")" = 7.0.6 \
+    && cd /tmp && npm pack --silent cross-spawn@7.1.2 \
+    && rm -rf "$PI_MODULES/cross-spawn" && mkdir "$PI_MODULES/cross-spawn" \
+    && tar -xzf cross-spawn-7.1.2.tgz -C "$PI_MODULES/cross-spawn" --strip-components=1 \
+    && rm cross-spawn-7.1.2.tgz && cd /app \
+    && pi --version \
     && npm install -g @anthropic-ai/claude-code@2.1.276 \
     && claude --version
 
