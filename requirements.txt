@@ -1,1 +1,7 @@
 weasyprint==68.0
+# Floors for WeasyPrint's transitive deps, raised past CRITICAL CVEs the image
+# scan gates on (scripts/security-scan.sh): Pillow 12.3.0 carries five
+# (CVE-2026-112393, -112398, -112403, -112900, -96639), Brotli 1.2.0 carries
+# CVE-2026-111497. Dependabot does not watch pip here, so these are manual.
+pillow>=13.0.0
+brotli>=1.2.1

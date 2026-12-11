@@ -17,11 +17,13 @@ pull request.
 | FalkorDB image | `falkordb/falkordb:latest@sha256:9042fdc4e53f5390ca5a3993aa71506523970efb40ffb9a98e6a4b1a9a4f8862` |
 | Embedding server image | `ghcr.io/ggml-org/llama.cpp:server@sha256:e10504c7f5c5bacece7e7e5957760eee53868642d853fe5ecfe8611065929a24` |
 | Pi CLI | `@earendil-works/pi-coding-agent@0.80.10` |
+| Pi's private `cross-spawn` (replaces the copy Pi 0.80.10 pins) | `cross-spawn@7.1.2` — swapped in by `Dockerfile` after the Pi install |
 | Claude Code CLI | `@anthropic-ai/claude-code@2.1.276` (kept at parity with `@anthropic-ai/claude-agent-sdk`; enforced by `scripts/check-cli-parity.js` in CI) |
 | Graphiti Anthropic Python SDK | `anthropic==0.117.0` |
 | Graphiti docstring parser | `docstring-parser==0.18.0` |
 | Node packages | Exact top-level versions in `package.json`; complete tree in `package-lock.json` |
-| PDF engine (WeasyPrint) | `weasyprint==66.0` in `requirements.txt` — the single source of truth for **both** local dev (`npm run setup:python`) and the Docker image (pip-installed over apt's native Pango/gdk-pixbuf/font stack; see below) |
+| WeasyPrint transitive floors | `pillow>=13.0.0`, `brotli>=1.2.1` in `requirements.txt` (pip is not watched by Dependabot) |
+| PDF engine (WeasyPrint) | `weasyprint==68.0` in `requirements.txt` — the single source of truth for **both** local dev (`npm run setup:python`) and the Docker image (pip-installed over apt's native Pango/gdk-pixbuf/font stack; see below) |
 
 The image digests are multi-architecture manifest digests supporting the
 project's AMD64/ARM64 Docker paths. The package lockfile remains authoritative
@@ -47,6 +49,27 @@ perl-base` in the existing apt layer — named rather than a blanket `apt-get
 upgrade`, so the change stays reviewable and the pinning doctrine holds.
 Measured on a clean build: CRITICAL 3 → 0, HIGH 57 → 53. **Drop this** once a
 `node:26-slim` ships the fixed perl and re-pin the base digest then.
+
+**Why four more CRITICAL workarounds landed (2026-12-11).** A rescan with the
+current Trivy database found 11 fixable CRITICALs in the application image that
+the 2026-12-03 build did not clear, and the `image-security` gate failed on every
+PR since. Each is handled at its source:
+
+- **`libbrotli1` / `python3-brotli`** (CVE-2026-111497): added to a second named
+  `apt-get install --only-upgrade` that runs after the main install, so it also
+  catches packages the install pulled in. Same doctrine as `perl-base`.
+- **Pillow 12.3.0** (five CVEs) and **Brotli 1.2.0** (CVE-2026-111497, the pip
+  copy): floors in `requirements.txt`. WeasyPrint leaves both unbounded, and
+  Dependabot has no pip entry here, so raise them by hand.
+- **`proxy-addr` 2.0.7** (CVE-2026-90711, via Express) and **`cross-spawn`
+  7.0.6** (CVE-2026-137199, via the MCP SDK): updated in `package-lock.json`
+  within their existing ranges.
+- **Pi's own `cross-spawn` 7.0.6**: Pi 0.80.10 pins it exactly, and every 0.x
+  release keeps that pin; only Pi 1.x moves to 7.1.2. Rather than take a major
+  backend upgrade under a CVE fix, the `Dockerfile` replaces Pi's private copy
+  with `cross-spawn@7.1.2` (same three dependencies, same API) via `npm pack`,
+  after asserting the copy it replaces is still 7.0.6, and checks `pi --version`.
+  **Drop this** when the Pi pin moves to 1.x.
 
 **Why WeasyPrint is pip-installed over apt in the image (2026-07-30).** Debian's
 `weasyprint` apt package is stale (62.x); its first-generation CSS Grid
