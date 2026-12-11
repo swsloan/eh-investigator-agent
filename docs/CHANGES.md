@@ -9,6 +9,37 @@ the complete change inventory.
 All work was done to run the app in Docker on a single host, add a long-term
 temporal-memory layer (Graphiti), and fix issues found along the way.
 
+### Added after 26.07.10 — agentic attack investigation skill (2026-12-10)
+
+New `skills/agentic-attack-investigation/`, ported from ExtraHop's
+`extrahop-agentic-attack-investigation` skill (MIT). It decides whether activity
+was driven by an LLM agent, from five signals: tool artifacts (ARTEX /
+ScopeWeaver / ScopeSentry), LLM API egress, a machine-speed kill chain, impact,
+and the operator's behaviour in its command channel. `extrahop-triage` still
+rebuilds the kill chain and routes the agentic question here.
+
+Adapted to the app rather than taken as-is:
+
+- **Collection through `./excli-interface` only.** The REST client, credential
+  setup and REST endpoint list are dropped; `references/excli-queries.md`
+  restates every query, and the scripts keep only their offline `load` /
+  `merge` / `analyze` modes over unwrapped `search_records` pages.
+- **Corrected against the current `extrahop` substrate** (the 2026-12 port in
+  `extrahop-excli`): detection `properties` are often unreadable here, so ARTEX
+  attribution falls back to the record evidence and says so; every zero behind a
+  "not found" needs a control query (degraded-recordstore zeros look complete);
+  `~flow` counts are connections, not per-direction periodic records; 360 record
+  paging splits the window, Enterprise uses `next_offset`; capture-level metrics
+  on a console use the `node_id × 2^32` network id; silent `ti_*` detections may
+  be a missing cloud mechanism; pcap frame counts check for duplicate frames.
+- **Broader signal B.** Hugging Face inference endpoints and other inference
+  brokers count as programmatic LLM use, and malware that calls a model itself
+  (LameHug-style) is covered as a second class next to operator agents.
+- **App contracts.** Plans, workspace layout, `evidence-ladder` framing, the
+  `verdict.json` disposition (with a label-to-disposition mapping), a separate
+  `evidence/agentic-assessment.json`, and reports through
+  `investigation-reporting`. No eval case yet.
+
 ### Added after 26.07.10 — structured investigation plans (2026-07-22)
 
 Ported the v26.07.20 investigation-plan feature in four reviewed slices

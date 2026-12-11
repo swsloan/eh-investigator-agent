@@ -1,0 +1,248 @@
+{
+ "_note": "Invented data for testing host_activity.py. Not from any real network.",
+ "records": [
+  {
+   "_id": "x0",
+   "_type": "~ldap_request",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.10"
+    },
+    "clientPort": 40001,
+    "serverPort": 389,
+    "method": "bindRequest",
+    "dn": "CN=svc_demo,OU=Svc,DC=example,DC=test",
+    "reqL2Bytes": 200,
+    "timestamp": 1790000000000
+   }
+  },
+  {
+   "_id": "x1",
+   "_type": "~ldap_response",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.10"
+    },
+    "clientPort": 40001,
+    "serverPort": 389,
+    "method": "bindResponse",
+    "error": "invalidCredentials",
+    "timestamp": 1790000000040
+   }
+  },
+  {
+   "_id": "x2",
+   "_type": "~cifs",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.30"
+    },
+    "clientPort": 40100,
+    "serverPort": 445,
+    "method": "SMB2_READ",
+    "resource": "\\\\10.99.0.30\\Share\\notes.txt",
+    "user": "svc_demo@EXAMPLE.TEST",
+    "statusCode": 0,
+    "timestamp": 1790000001000
+   }
+  },
+  {
+   "_id": "x3",
+   "_type": "~cifs",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.30"
+    },
+    "clientPort": 40100,
+    "serverPort": 445,
+    "method": "SMB2_READ",
+    "resource": "\\\\10.99.0.30\\Share\\notes.txt",
+    "user": "svc_demo@EXAMPLE.TEST",
+    "statusCode": 0,
+    "timestamp": 1790000001050
+   }
+  },
+  {
+   "_id": "x4",
+   "_type": "~cifs",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.30"
+    },
+    "clientPort": 40100,
+    "serverPort": 445,
+    "method": "SMB2_READ",
+    "resource": "\\\\10.99.0.30\\Share\\notes.txt",
+    "user": "svc_demo@EXAMPLE.TEST",
+    "statusCode": 0,
+    "timestamp": 1790000001100
+   }
+  },
+  {
+   "_id": "x5",
+   "_type": "~cifs",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.30"
+    },
+    "clientPort": 40100,
+    "serverPort": 445,
+    "method": "SMB2_READ",
+    "resource": "\\\\10.99.0.30\\Share\\notes.txt",
+    "user": "svc_demo@EXAMPLE.TEST",
+    "statusCode": 0,
+    "timestamp": 1790000001150
+   }
+  },
+  {
+   "_id": "x6",
+   "_type": "~cifs",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.30"
+    },
+    "clientPort": 40100,
+    "serverPort": 445,
+    "method": "SMB2_READ",
+    "resource": "\\\\10.99.0.30\\Share\\notes.txt",
+    "user": "svc_demo@EXAMPLE.TEST",
+    "statusCode": 0,
+    "timestamp": 1790000001200
+   }
+  },
+  {
+   "_id": "x7",
+   "_type": "~cifs",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.30"
+    },
+    "clientPort": 40100,
+    "serverPort": 445,
+    "method": "SMB2_READ",
+    "resource": "\\\\10.99.0.30\\Share\\notes.txt",
+    "user": "svc_demo@EXAMPLE.TEST",
+    "statusCode": 0,
+    "timestamp": 1790000001250
+   }
+  },
+  {
+   "_id": "x8",
+   "_type": "~rpc_request",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.10"
+    },
+    "clientPort": 40200,
+    "serverPort": 135,
+    "interface": "drsuapi",
+    "operation": "DRSGetNCChanges",
+    "user": "svc_demo@EXAMPLE.TEST",
+    "timestamp": 1790000002000
+   }
+  },
+  {
+   "_id": "x9",
+   "_type": "~http",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.40"
+    },
+    "clientPort": 40300,
+    "serverPort": 5985,
+    "method": "POST",
+    "uri": "10.99.0.40:5985/wsman",
+    "query": "password=Hunter22x",
+    "statusCode": 401,
+    "timestamp": 1790000003000
+   }
+  },
+  {
+   "_id": "x10",
+   "_type": "~flow",
+   "_source": {
+    "senderAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "receiverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.50"
+    },
+    "senderPort": 40400,
+    "receiverPort": 3306,
+    "proto": "TCP",
+    "timestamp": 1790000004000
+   }
+  },
+  {
+   "_id": "x11",
+   "_type": "~dns_request",
+   "_source": {
+    "clientAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.5"
+    },
+    "serverAddr": {
+     "type": "ipaddr4",
+     "value": "10.99.0.10"
+    },
+    "clientPort": 53000,
+    "serverPort": 53,
+    "qname": "_ldap._tcp.example.test",
+    "qtype": "SRV",
+    "timestamp": 1790000004100
+   }
+  }
+ ]
+}
