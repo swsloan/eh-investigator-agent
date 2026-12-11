@@ -134,6 +134,10 @@ evidence.
   escalation queue, then switch to L2 for the prioritized escalations.
 - "How accurate were AI triage verdicts?" -> read-only accuracy review from the
   L1 workflow; do not close detections or open investigations.
+- "Was this run by an AI agent?", "check for ARTEX / LLM-driven attacks", "is
+  this host calling an LLM to get commands?" -> L2 investigation for the kill
+  chain, then the `agentic-attack-investigation` skill for the agentic verdict.
+  It also takes an environment-wide sweep for agentic activity on its own.
 
 Default windows:
 

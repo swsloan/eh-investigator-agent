@@ -41,6 +41,16 @@ grant and trusted source here.
   `dependency-review`, and the SPDX SBOM, whereas a checked-in bundle would bypass
   all four. `graphology-layout-forceatlas2` (MIT) is a server-only dependency —
   layout runs in Node and never ships to the browser.
+- **`skills/agentic-attack-investigation/`** is adapted from ExtraHop's
+  `extrahop-agentic-attack-investigation` skill (MIT, Copyright (c) 2026 ExtraHop
+  Networks; the license is kept beside it as `LICENSE`). `command_channel.py`,
+  `host_activity.py` and `pcap_http.py` are the upstream scripts with the REST
+  `extract` mode removed and envelope-aware loading added; on the bundled samples
+  their `load`/`analyze` output is identical to upstream's. Not carried over: the
+  REST client `eh_api.py` and its credential setup, `api-queries.md` (restated for
+  excli as `references/excli-queries.md`), and the standalone report renderer
+  (`render_report.py`, `report-schema.md`, `report-template.html`), replaced by
+  `investigation-reporting`.
 - Vendor integration logos remain vendor trademarks and are used only for
   identification.
 - Package and container component inventories are generated as SPDX SBOMs; see
