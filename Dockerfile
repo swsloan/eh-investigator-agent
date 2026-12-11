@@ -103,10 +103,10 @@ RUN pip3 install --break-system-packages --ignore-installed --no-cache-dir -r re
 RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent@0.80.10 \
     && PI_MODULES="$(npm root -g)/@earendil-works/pi-coding-agent/node_modules" \
     && test "$(node -p "require('$PI_MODULES/cross-spawn/package.json').version")" = 7.0.6 \
-    && cd /tmp && npm pack --silent cross-spawn@7.1.2 \
+    && npm pack --silent --pack-destination /tmp cross-spawn@7.1.2 \
     && rm -rf "$PI_MODULES/cross-spawn" && mkdir "$PI_MODULES/cross-spawn" \
-    && tar -xzf cross-spawn-7.1.2.tgz -C "$PI_MODULES/cross-spawn" --strip-components=1 \
-    && rm cross-spawn-7.1.2.tgz && cd /app \
+    && tar -xzf /tmp/cross-spawn-7.1.2.tgz -C "$PI_MODULES/cross-spawn" --strip-components=1 \
+    && rm /tmp/cross-spawn-7.1.2.tgz \
     && pi --version \
     && npm install -g @anthropic-ai/claude-code@2.1.276 \
     && claude --version
