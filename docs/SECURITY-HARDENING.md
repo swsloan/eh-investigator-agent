@@ -151,6 +151,38 @@ including credentials. Increase a limit only after measuring legitimate
 Graphiti traffic and retain the negative-path tests in
 `lib/memory-llm-proxy.test.js`.
 
+## PDF export
+
+Reports are agent-written HTML that quotes untrusted telemetry, so their content
+is partly chosen by whoever is under investigation. WeasyPrint's default URL
+fetcher follows any `http(s)`, `ftp` or `file:` URL that HTML, CSS or SVG hands
+it, and CVE-2026-49452 (CSS injection) has no fixed release. PDF export therefore
+never runs the WeasyPrint CLI. Every launch goes through `lib/pdf-render.py`,
+which applies these limits in every deployment profile:
+
+- **URL allow-list.** Only `data:` URIs and regular files under the report's own
+  directory or `public/vendor/` load. Symlinks and `..` are resolved before the
+  check, and a `file:` URL that names a remote host is refused.
+- **No sockets.** A Python audit hook rejects socket operations in the render
+  process, for WeasyPrint code that does not use the fetcher it was given.
+- **Presentational hints stay off.** That is WeasyPrint's default, and it is the
+  feature the CVE is about.
+
+A refused resource is left out and the PDF still renders. Reports are written at
+the workspace root, so "the report's own directory" is normally the whole session
+workspace: a report can still embed other files from its own session. `@font-face`
+rules that use `local()` are refused too, because WeasyPrint loads those by path
+from the system font directories; naming the font in `font-family` still works.
+
+`WEASYPRINT_BIN` selects which installation to use, not what gets executed: the
+app reads the Python interpreter from that `weasyprint` script and runs
+`lib/pdf-render.py` with it. The interpreter itself is also accepted. A shell
+wrapper or standalone binary cannot be restricted, so it is refused with a 503.
+WeasyPrint 68 or later is required.
+
+`lib/pdf-export.test.js` covers this. Its render tests need WeasyPrint and skip
+without it; CI runs them inside the built image.
+
 ## Private certificate authorities
 
 TLS verification remains enabled by default. For an enterprise appliance using

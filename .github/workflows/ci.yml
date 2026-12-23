@@ -69,3 +69,8 @@ jobs:
         run: docker compose config --quiet
       - name: Build application image
         run: docker build -t eh-investigator-agent:ci .
+      - name: PDF export renders, and cannot reach the network or outside files
+        # The render tests skip in the `npm test` job, which has no WeasyPrint.
+        run: >-
+          docker run --rm --network none -e EH_REQUIRE_WEASYPRINT=1
+          --entrypoint node eh-investigator-agent:ci --test lib/pdf-export.test.js
