@@ -23,11 +23,16 @@ jobs:
           # via Presentational Hints" (moderate). Allowed because it is
           # UNFIXABLE, not because it is unimportant: the advisory covers
           # `<= 68.1` with `first_patched_version: null`, so every WeasyPrint
-          # release ever published is affected, including the 66.0 we are on.
+          # release ever published is affected, including the 68.0 we are on.
           # Without this, any PR that so much as touches requirements.txt fails
           # a check it cannot satisfy at any version — which trains people to
           # ignore the check rather than fix anything.
-          # Tracked with its exposure analysis in #153; remove this line the
+          # Mitigated in our code instead (#153): lib/pdf-render.py is the only
+          # way PDF export starts WeasyPrint. It refuses every URL except
+          # `data:` and files under the report's directory or public/vendor,
+          # blocks sockets in the process, and leaves presentational hints off.
+          # See docs/SECURITY-HARDENING.md -> "PDF export". That contains the
+          # impact but does not fix the bug, so still remove this line the
           # moment a patched release exists.
           allow-ghsas: GHSA-jhhc-3hcp-qhm5
 

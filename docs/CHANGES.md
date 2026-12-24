@@ -9,6 +9,22 @@ the complete change inventory.
 All work was done to run the app in Docker on a single host, add a long-term
 temporal-memory layer (Graphiti), and fix issues found along the way.
 
+### Changed after 26.07.10 — PDF export cannot reach the network (2026-12-23)
+
+Mitigates CVE-2026-49452, which has no fixed WeasyPrint release (#153). PDF
+export now runs `lib/pdf-render.py` instead of the WeasyPrint CLI on every launch
+path. It loads only `data:` URIs and files under the report's directory or
+`public/vendor/`, and blocks sockets in the render process. Details in
+[SECURITY-HARDENING.md](SECURITY-HARDENING.md#pdf-export).
+
+- **WeasyPrint 68 or later is required.** An older install is skipped, and export
+  returns 503 if no usable one is found.
+- **`WEASYPRINT_BIN` no longer accepts shell wrappers or standalone binaries.** It
+  must be a pip- or Homebrew-installed `weasyprint` command or its Python.
+- The old `python3 -m weasyprint` launches put the report's directory first on
+  Python's import path, so a `.py` file in the workspace could run in the app
+  process's context. The new entrypoint does not.
+
 ### Added after 26.07.10 — agentic attack investigation skill (2026-12-10)
 
 New `skills/agentic-attack-investigation/`, ported from ExtraHop's

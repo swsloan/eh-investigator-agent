@@ -78,10 +78,14 @@ investigation reports into tall single-column stacks (a 6–7pp report rendered 
 12pp). The `Dockerfile` still apt-installs `weasyprint` for its native runtime
 closure (Pango, gdk-pixbuf, fontconfig+fonts, libffi, image libs), then
 `pip install -r requirements.txt` overlays the pinned modern WeasyPrint
-(`weasyprint==66.0`, Grid mature), which shadows the apt binary on `PATH`
+(`weasyprint==68.0`, Grid mature), which shadows the apt binary on `PATH`
 (`/usr/local/bin` before `/usr/bin`) and in `python3 -m weasyprint`. **To bump:**
 change the single pin in `requirements.txt` (dev and image both read it) and
-rebuild. **Drop the pip overlay** once a Debian base ships WeasyPrint ≥66.
+rebuild. **Drop the pip overlay** once a Debian base ships WeasyPrint ≥68.
+`lib/pdf-render.py` depends on the `URLFetcher` / `URLFetcherResponse` API that
+68 introduced and is the mitigation for CVE-2026-49452, so after a bump run its
+tests in the rebuilt image:
+`docker run --rm --network none -e EH_REQUIRE_WEASYPRINT=1 --entrypoint node <image> --test lib/pdf-export.test.js`.
 
 **Why graphiti's OS packages are upgraded in-layer (2026-07-28).** The pinned
 `zepai/knowledge-graph-mcp:standalone` base is a stale Debian 12: Trivy flagged

@@ -199,6 +199,8 @@ EXCLI_ARCHIVE=/path/to/excli-linux-amd64.tar.gz ./start.sh --with-pdf
 ```
 
 On macOS, Homebrew's `weasyprint` package is often the most reliable PDF path.
+PDF export needs WeasyPrint 68 or later and renders without network access; see
+[docs/SECURITY-HARDENING.md](docs/SECURITY-HARDENING.md#pdf-export).
 HTML report previews follow the selected app theme when the bundled
 investigation-reporting templates support it. PDF exports intentionally render
 with the templates' light print theme.
@@ -523,6 +525,7 @@ lib/memory-graph.js        Memory-graph queries (overview/search/neighbors/quali
 lib/local-origin.js        Local-origin checks for mutating API requests
 lib/security-headers.js    HTTP security response headers
 lib/pdf-export.js          WeasyPrint PDF rendering/download helper
+lib/pdf-render.py          Restricted WeasyPrint entrypoint: no network, allow-listed files only
 lib/redaction.js           Exact-value and EXTRAHOP_* redaction helpers
 lib/route-utils.js         Shared route/session lookup helpers
 lib/secrets.js             Memory/keychain/Secret Service/file secret abstraction
